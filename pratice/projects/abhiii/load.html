@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SaKuRa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            overflow: hidden;
+            background: #fff9fb;
+            font-family: "Times New Roman", "Noto Serif JP", serif;
+        }
+
+        /* =========================
+           LOADING SCREEN
+        ========================= */
+
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+
+            background: #fff9fb;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+            z-index: 9999;
+
+            transform: translateY(0);
+            transition: transform 1s ease-in-out;
+        }
+
+        /* 5秒後に上へスライド */
+        .loading-screen.slide-up {
+            transform: translateY(-100%);
+        }
+
+
+        /* =========================
+           SAKURA PETALS
+        ========================= */
+
+        .sakura {
+            position: absolute;
+            top: -80px;
+
+            width: 45px;
+            height: 45px;
+
+            object-fit: contain;
+
+            z-index: 2;
+
+            pointer-events: none;
+
+            animation: sakuraFall linear infinite;
+        }
+
+        .sakura:nth-child(1) {
+            left: 5%;
+            width: 35px;
+            animation-duration: 5s;
+            animation-delay: 0s;
+        }
+
+        .sakura:nth-child(2) {
+            left: 16%;
+            width: 45px;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+
+        .sakura:nth-child(3) {
+            left: 28%;
+            width: 30px;
+            animation-duration: 5.5s;
+            animation-delay: 2s;
+        }
+
+        .sakura:nth-child(4) {
+            left: 40%;
+            width: 50px;
+            animation-duration: 7s;
+            animation-delay: 0.5s;
+        }
+
+        .sakura:nth-child(5) {
+            left: 53%;
+            width: 35px;
+            animation-duration: 5s;
+            animation-delay: 1.5s;
+        }
+
+        .sakura:nth-child(6) {
+            left: 65%;
+            width: 45px;
+            animation-duration: 6.5s;
+            animation-delay: 0.2s;
+        }
+
+        .sakura:nth-child(7) {
+            left: 77%;
+            width: 30px;
+            animation-duration: 5.8s;
+            animation-delay: 2s;
+        }
+
+        .sakura:nth-child(8) {
+            left: 90%;
+            width: 45px;
+            animation-duration: 6.8s;
+            animation-delay: 1s;
+        }
+
+
+        @keyframes sakuraFall {
+
+            0% {
+                transform:
+                    translate3d(0, -80px, 0)
+                    rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            50% {
+                transform:
+                    translate3d(50px, 50vh, 0)
+                    rotate(180deg);
+            }
+
+            100% {
+                transform:
+                    translate3d(-50px, 115vh, 0)
+                    rotate(360deg);
+                opacity: 0.8;
+            }
+
+        }
+
+
+        /* =========================
+           CENTER LOGO
+        ========================= */
+
+        .logo-area {
+            position: relative;
+            z-index: 10;
+
+            text-align: center;
+
+            animation: logoAppear 1.5s ease forwards;
+        }
+
+
+        .shop-name {
+            font-family: "Noto Serif JP", serif;
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+
+            color: #333;
+
+            margin-bottom: 8px;
+        }
+
+
+        .logo {
+            font-family: "Times New Roman", serif;
+
+            font-size: 50px;
+
+            font-weight: 400;
+
+            letter-spacing: -2px;
+
+            line-height: 1;
+
+            color: #c85a7c;
+        }
+
+
+        .japanese-name {
+            margin-top: 9px;
+
+            font-family: "Noto Serif JP", serif;
+
+            font-size: 14px;
+
+            letter-spacing: 3px;
+
+            color: #c85a7c;
+        }
+
+
+        /* =========================
+           LOGO APPEAR
+        ========================= */
+
+        @keyframes logoAppear {
+
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .logo {
+                font-size: 44px;
+            }
+
+            .shop-name {
+                font-size: 12px;
+            }
+
+            .japanese-name {
+                font-size: 12px;
+            }
+
+            .sakura {
+                width: 35px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         LOADING SCREEN
+    ========================= -->
+
+    <div class="loading-screen" id="loadingScreen">
+
+
+        <!--
+        =========================================
+        SAKURA IMAGES
+
+        Tum apni images yahan lagana.
+
+        Example:
+
+        sky/sakura.png
+
+        Har image ka naam apni actual image
+        ke naam se replace kar dena.
+        =========================================
+        -->
+
+        <img src="images/桜の花びら1 1.png" class="sakura" alt="">
+        <img src="images/桜の花びら2 1.png" class="sakura" alt="">
+        <img src="images/桜の花びら3 1 (1).png" class="sakura" alt="">
+        <img src="images/桜の花びら3 1 (1).png" class="sakura" alt="">
+        <img src="images/桜の花びら3 1 (1).png" class="sakura" alt="">
+        <img src="images/桜の花びら4 2 (1).png" class="sakura" alt="">
+        <img src="images/桜の花びら4 2 (1).png" class="sakura" alt="">
+        <img src="images/桜の花びら2 1.png" class="sakura" alt="">
+
+
+        <!-- =========================
+             CENTER TEXT
+        ========================= -->
+
+        <div class="logo-area">
+
+            <div class="shop-name">
+                浴衣レンタルショップ
+            </div>
+
+            <div class="logo">
+                SaKuRa
+            </div>
+
+            <div class="japanese-name">
+                さくら
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         5 SECONDS
+         THEN SLIDE UP
+    ========================= -->
+
+    <script>
+
+        setTimeout(function () {
+
+            const loadingScreen =
+                document.getElementById("loadingScreen");
+
+            /* 5秒後にローディング画面が上へ */
+            loadingScreen.classList.add("slide-up");
+
+
+            /* スライド完了後にfirst.htmlへ */
+            setTimeout(function () {
+
+                window.location.href = "first.html";
+
+            }, 1000);
+
+        }, 5000);
+
+    </script>
+
+</body>
+</html>

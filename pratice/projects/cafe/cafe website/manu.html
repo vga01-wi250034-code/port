@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Luxury Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <div class="bg-marquee">
+        <div class="marquee-content">
+            MACARONS • COFFEE • MILKSHAKES • CUPCAKES • CUSTOM CAKES • REFRESHING COLD DRINKS • 
+        </div>
+    </div>
+
+    <div class="main-wrapper" style="opacity: 1;">
+        <nav class="navbar">
+            <div class="nav-links"><a href="index.html">Main</a><a href="manu.html">Menu</a></div>
+            <div class="logo">OSTERIA</div>
+            <div class="nav-links"><a href="contact.html">Contact</a><a href="online.html" class="order-btn">Order Now</a></div>
+        </nav>
+
+        <section class="menu-header">
+            <h1 class="playfair">Our Selection</h1>
+            
+            <div class="filter-bar">
+                <button class="active" onclick="filterMenu('all')">All</button>
+                <button onclick="filterMenu('macaron')">Macarons</button>
+                <button onclick="filterMenu('coffee')">Coffee</button>
+                <button onclick="filterMenu('shake')">Shakes</button>
+                <button onclick="filterMenu('cake')">Cakes</button>
+            </div>
+        </section>
+
+        <div class="scrapbook-container" id="menu-grid">
+            
+            <div class="menu-card coffee scroll-parallax">
+                <div class="card-frame" style="position: relative;">
+                    <div style="position: absolute; top: 15px; left: -10px; background: #c5a367; color: #fff; padding: 4px 15px; font-size: 10px; font-weight: 700; transform: rotate(-15deg); letter-spacing: 1px; z-index: 5; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); font-family: 'Montserrat';">SAVE 20%</div>
+                    <img src="images/Cold  Coffee.jpg" alt="Iced Latte">
+                </div>
+                <div class="card-info"><span class="tag">Popular</span><h3>Iced Latte</h3><p>Creamy espresso on ice.</p><span class="price"><span style="text-decoration: line-through; opacity: 0.5; font-size: 0.8em; margin-right: 8px;">$6.00</span>$4.80</span></div>
+            </div>
+
+            <div class="menu-card coffee scroll-parallax-fast">
+                <div class="card-frame"><img src="images/black coffee.jpg" alt="Black Coffee"></div>
+                <div class="card-info"><span class="tag">Strong</span><h3>Black Coffee</h3><p>Pure aromatic espresso.</p><span class="price">$4.00</span></div>
+            </div>
+            <div class="menu-card coffee scroll-parallax-fast">
+                <div class="card-frame"><img src="images/Iced Latte Sweetness Tips – Balanced & Delicious Every Time ☕❄️.jpg" alt="Black Coffee"></div>
+                <div class="card-info"><span class="tag">Strong</span><h3>Iced cofee</h3><p>Pure aromatic espresso.</p><span class="price">$4.00</span></div>
+            </div>
+
+            
+
+            <div class="menu-card coffee scroll-parallax-fast">
+                <div class="card-frame"><img src="images/hot lattee.jpg" alt="Hot Latte"></div>
+                <div class="card-info"><span class="tag">Classic</span><h3>Hot Latte</h3><p>Velvety steamed milk.</p><span class="price">$5.00</span></div>
+            </div>
+
+            <div class="menu-card coffee scroll-parallax">
+                <div class="card-frame"><img src="images/hot coffee.jpg" alt="Hot Coffee"></div>
+                <div class="card-info"><span class="tag">Bold</span><h3>Hot Coffee</h3><p>Rich morning blend.</p><span class="price">$4.50</span></div>
+            </div>
+
+            <div class="menu-card coffee scroll-parallax-fast">
+                <div class="card-frame"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400" alt="Spanish Latte"></div>
+                <div class="card-info"><span class="tag">Sweet</span><h3>Spanish Latte</h3><p>Condensed milk infusion.</p><span class="price">$6.50</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax">
+                <div class="card-frame"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400" alt="Chocolate Cake"></div>
+                <div class="card-info"><h3>Chocolate Cake</h3><p>Deep Belgian fudge.</p><span class="price">$7.00</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/strawberry cake.jpg" alt="Strawberry Cake"></div>
+                <div class="card-info"><h3>Strawberry Cake</h3><p>Fresh berry layers.</p><span class="price">$6.50</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax">
+                <div class="card-frame"><img src="images/melon cake.jpg" alt="Melon Cake"></div>
+                <div class="card-info"><h3>Melon Cake</h3><p>Sweet honeydew cream.</p><span class="price">$6.80</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/red velvet.jpg" alt="Red Velvet"></div>
+                <div class="card-info"><h3>Red Velvet</h3><p>Classic cream cheese.</p><span class="price">$7.00</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax">
+                <div class="card-frame" style="position: relative;">
+                    <div style="position: absolute; top: 15px; left: -10px; background: #c5a367; color: #fff; padding: 4px 15px; font-size: 10px; font-weight: 700; transform: rotate(-15deg); letter-spacing: 1px; z-index: 5; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); font-family: 'Montserrat';">SAVE 20%</div>
+                    <img src="images/lotus cake.jpg" alt="Lotus">
+                </div>
+                <div class="card-info"><h3>Lotus Cake</h3><p>Biscoff crunch swirl.</p><span class="price"><span style="text-decoration: line-through; opacity: 0.5; font-size: 0.8em; margin-right: 8px;">$8.00</span>$6.40</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/nuttela cake.jpg" alt="Nutella"></div>
+                <div class="card-info"><h3>Nutella Cake</h3><p>Hazelnut chocolate bliss.</p><span class="price">$7.50</span></div>
+            </div>
+
+            <div class="menu-card cake scroll-parallax">
+                <div class="card-frame"><img src="images/bluberry cake.jpg" alt="Blueberry"></div>
+                <div class="card-info"><h3>Blueberry Cake</h3><p>Tangy fruit compote.</p><span class="price">$7.80</span></div>
+            </div>
+
+            <div class="menu-card macaron scroll-parallax-fast">
+                <div class="card-frame"><img src="images/pistachio maracon.jpg" alt="Pistachio"></div>
+                <div class="card-info"><h3>Pistachio Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax">
+                <div class="card-frame"><img src="images/red velvet maracon.jpg" alt="Red Velvet"></div>
+                <div class="card-info"><h3>Red Velvet Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax-fast">
+                <div class="card-frame"><img src="images/rose pink maracon.jpg" alt="Pink"></div>
+                <div class="card-info"><h3>Rose Pink Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax">
+                <div class="card-frame"><img src="images/orange maracon.jpg" alt="Orange"></div>
+                <div class="card-info"><h3>Orange Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax-fast">
+                <div class="card-frame"><img src="images/lavender purple macarons.jpg" alt="Lavender"></div>
+                <div class="card-info"><h3>Lavender Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax">
+                <div class="card-frame"><img src="images/lemon maracon.jpg" alt="Lemon"></div>
+                <div class="card-info"><h3>Lemon Macaron</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax-fast">
+                <div class="card-frame"><img src="images/Salted Caramel .jpg" alt="Salted Caramel"></div>
+                <div class="card-info"><h3>Salted Caramel</h3><span class="price">$3.50</span></div>
+            </div>
+            <div class="menu-card macaron scroll-parallax">
+                <div class="card-frame"><img src="images/dark chocolae.jpg" alt="Dark Choco"></div>
+                <div class="card-info"><h3>Dark Chocolate</h3><span class="price">$3.50</span></div>
+            </div>
+
+            <div class="menu-card shake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/oreo blast .jpg" alt="Oreo"></div>
+                <div class="card-info"><h3>Oreo Blast</h3><span class="price">$7.00</span></div>
+            </div>
+
+            <div class="menu-card shake scroll-parallax">
+                <div class="card-frame" style="position: relative;">
+                    <div style="position: absolute; top: 15px; left: -10px; background: #c5a367; color: #fff; padding: 4px 15px; font-size: 10px; font-weight: 700; transform: rotate(-15deg); letter-spacing: 1px; z-index: 5; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); font-family: 'Montserrat';">SAVE 20%</div>
+                    <img src="images/tropical mango.jpg" alt="Mango">
+                </div>
+                <div class="card-info"><h3>Tropical Mango</h3><span class="price"><span style="text-decoration: line-through; opacity: 0.5; font-size: 0.8em; margin-right: 8px;">$7.00</span>$5.60</span></div>
+            </div>
+
+            <div class="menu-card shake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/kitkat .jpg" alt="Kitkat"></div>
+                <div class="card-info"><h3>KitKat Crunch</h3><span class="price">$7.50</span></div>
+            </div>
+            <div class="menu-card shake scroll-parallax">
+                <div class="card-frame"><img src="images/velvet vanilla .jpg" alt="Vanilla"></div>
+                <div class="card-info"><h3>Velvet Vanilla</h3><span class="price">$6.50</span></div>
+            </div>
+            <div class="menu-card shake scroll-parallax-fast">
+                <div class="card-frame"><img src="images/wild berry mix.jpg" alt="Berry"></div>
+                <div class="card-info"><h3>Wild Berry Mix</h3><span class="price">$7.50</span></div>
+            </div>
+            <div class="menu-card shake scroll-parallax">
+                <div class="card-frame"><img src="images/pina colllada .jpg" alt="Pina Colada"></div>
+                <div class="card-info"><h3>Pina Colada Shake</h3><span class="price">$7.80</span></div>
+            </div>
+        </div>
+
+        <section class="custom-section">
+            <div class="custom-title">
+                <span class="label">Your Vision, Our Creation</span>
+                <h2 class="playfair">Custom Orders</h2>
+            </div>
+            <div class="custom-grid">
+                <div class="custom-card"><div class="polaroid"><img src="images/birthday cake.jpg"><div class="tape"></div></div><div class="custom-info"><h3>Birthday</h3></div></div>
+                <div class="custom-card"><div class="polaroid"><img src="images/ceremony.jpg"><div class="tape"></div></div><div class="custom-info"><h3>Ceremony</h3></div></div>
+                <div class="custom-card"><div class="polaroid"><img src="images/aniverssery .jpg"><div class="tape"></div></div><div class="custom-info"><h3>Anniversary</h3></div></div>
+            </div>
+            <div class="cta-center"><a href="contact.html" class="btn-line">Request Quote</a></div>
+        </section>
+
+        <section class="final-visual-section" style="padding: 100px 10% 60px; background: #fff; text-align: center;">
+            <div class="stats-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 80px;">
+                <div class="stat-item"><h2 class="playfair" style="font-size: 3rem;">12+</h2><p style="font-size: 0.7rem; color: #888;">MACARON FLAVORS</p></div>
+                <div class="stat-item"><h2 class="playfair" style="font-size: 3rem; color: #1e4d3b;">100%</h2><p style="font-size: 0.7rem; color: #888;">ORGANIC BEANS</p></div>
+                <div class="stat-item"><h2 class="playfair" style="font-size: 3rem;">Fresh</h2><p style="font-size: 0.7rem; color: #888;">BAKED DAILY</p></div>
+                <div class="stat-item"><h2 class="playfair" style="font-size: 3rem;">05+</h2><p style="font-size: 0.7rem; color: #888;">MASTER CHEFS</p></div>
+            </div>
+            <div class="insta-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;">
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="images/download (4).jpg" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=300" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?auto=format&fit=crop&w=300" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+                <div class="insta-img" style="height: 200px; overflow: hidden;"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300" style="width:100%; height:100%; object-fit:cover; filter: grayscale(1);"></div>
+            </div>
+            <p style="margin-top: 40px; font-size: 10px; letter-spacing: 4px; color: #ccc;">FOLLOW OUR JOURNEY @OSTERIA_LUXURY</p>
+        </section>
+    </div>
+      </section> </section> <div class="next-btn-container">
+        <a href="contact.html" class="stylish-next">
+            contact <i>→</i>
+        </a>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(".main-wrapper", { opacity: 1, duration: 1 });
+
+        gsap.utils.toArray(".scroll-parallax").forEach(card => {
+            gsap.to(card, { scrollTrigger: { trigger: card, scrub: 1, start: "top bottom" }, y: -40 });
+        });
+
+        gsap.utils.toArray(".scroll-parallax-fast").forEach(card => {
+            gsap.to(card, { scrollTrigger: { trigger: card, scrub: 1, start: "top bottom" }, y: -100 });
+        });
+
+        function filterMenu(cat) {
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                card.style.display = (cat === 'all' || card.classList.contains(cat)) ? 'block' : 'none';
+            });
+        }
+       
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to(".main-wrapper", { opacity: 1, duration: 1 });
+
+    // Parallax Effects
+    gsap.utils.toArray(".scroll-parallax").forEach(card => {
+        gsap.to(card, { scrollTrigger: { trigger: card, scrub: 1, start: "top bottom" }, y: -40 });
+    });
+
+    gsap.utils.toArray(".scroll-parallax-fast").forEach(card => {
+        gsap.to(card, { scrollTrigger: { trigger: card, scrub: 1, start: "top bottom" }, y: -100 });
+    });
+
+    
+    function filterMenu(cat) {
+        
+        const buttons = document.querySelectorAll('.filter-bar button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        
+        if (event && event.currentTarget) {
+            event.currentTarget.classList.add('active');
+        }
+
+       
+        const cards = document.querySelectorAll('.menu-card');
+        cards.forEach(card => {
+            if (cat === 'all' || card.classList.contains(cat)) {
+                card.style.display = 'block';
+                
+                gsap.fromTo(card, {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.4});
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+       
+        ScrollTrigger.refresh();
+    }
+
+    </script>
+</body>
+</html>

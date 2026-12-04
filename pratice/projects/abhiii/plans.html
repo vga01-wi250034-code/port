@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SaKuRa - プラン一覧</title>
+<link href="style.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<style>/* Language menu - screenshot style */
+.lang-btn-top{min-width:120px;height:38px;padding:0 18px;border:0;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:14px;}
+.lang-menu{position:absolute;top:52px;right:0;width:180px;background:#fff;border-radius:18px;padding:14px 0;box-shadow:0 8px 25px rgba(0,0,0,.12);z-index:9999;display:none;}
+.lang-menu.show{display:block;}
+.lang-menu button{display:block;width:100%;padding:15px 22px;border:0;background:transparent;text-align:left;font-size:14px;cursor:pointer;color:#222;}
+.lang-menu button:hover{background:#fff0f8;}
+.site-header{position:relative;}
+[dir="ltr"] .lang-menu button{text-align:left;}
+
+/* ===== UNIVERSAL MENU ===== */
+.site-menu-panel{
+    position:fixed;
+    left:50%;
+    bottom:72px;
+    transform:translateX(-50%) translateY(12px);
+    width:min(280px, calc(100vw - 32px));
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.18);
+    padding:12px;
+    z-index:10000;
+    display:none;
+}
+.site-menu-panel.show{
+    display:block;
+}
+.site-menu-panel a,
+.site-menu-panel button{
+    display:block;
+    width:100%;
+    padding:12px 14px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#222;
+    text-decoration:none;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.site-menu-panel a:hover,
+.site-menu-panel button:hover{
+    background:#fff0f8;
+}
+.site-menu-title{
+    font-weight:700;
+    padding:8px 14px 10px;
+    color:#d15b7c;
+    font-size:14px;
+}
+.menu-language-options{
+    display:flex;
+    gap:6px;
+    padding:4px 8px 6px;
+}
+.menu-language-options button{
+    flex:1;
+    padding:9px 5px;
+    text-align:center;
+    font-size:11px;
+}
+
+
+/* UNIVERSAL MENU PANEL */
+.site-menu-panel{
+    position:fixed;
+    left:50%;
+    bottom:72px;
+    transform:translateX(-50%);
+    width:min(280px, calc(100% - 32px));
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.18);
+    padding:12px;
+    z-index:10000;
+    display:none;
+}
+.site-menu-panel.show{display:block;}
+.site-menu-panel a,
+.site-menu-panel button{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#222;
+    text-decoration:none;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.site-menu-panel a:hover,
+.site-menu-panel button:hover{background:#fff0f8;}
+.site-menu-title{
+    font-weight:700;
+    padding:8px 14px 10px;
+    color:#d15b7c;
+    font-size:14px;
+}
+.menu-language-options{
+    display:flex;
+    gap:6px;
+    padding:4px 8px 6px;
+}
+.menu-language-options button{
+    flex:1;
+    padding:9px 5px;
+    text-align:center;
+    font-size:11px;
+}
+
+</style></head>
+<body>
+<!-- ================= 1. HEADER ================= -->
+<header class="site-header">
+<a class="site-logo" href="first.html">SaKuRa</a>
+<button class="lang-btn-top" id="lang-top-btn" onclick="toggleLangMenu()">
+<i class="bi bi-globe"></i> Language
+        </button>
+<div class="lang-menu" id="lang-menu">
+<button onclick="selectLang('ja')">日本語 (JP)</button>
+<button onclick="selectLang('en')">English (EN)</button>
+<button onclick="selectLang('ur')">Roman Urdu (UR)</button>
+</div>
+</header>
+<!-- Page Title & Navigation Arrows -->
+<div class="slider-section-header">
+<div class="carousel-controls">
+<button class="nav-arrow" id="prevBtn" title="Previous">
+<i class="bi bi-chevron-left"></i>
+</button>
+<span class="slider-title-text" id="t-plan-head">プラン一覧</span>
+<button class="nav-arrow" id="nextBtn" title="Next">
+<i class="bi bi-chevron-right"></i>
+</button>
+</div>
+</div>
+<!-- ================= 2. PLANS SECTION ================= -->
+<main class="plans-main-container">
+<div class="slider-container" id="sliderContainer">
+<div class="plans-horizontal-row">
+<!-- ================= PLAN 1 ================= -->
+<article class="plan-card" id="plan1">
+<h2 class="plan-title">スタンダードプラン</h2>
+<div class="card-img-wrapper">
+<img alt="スタンダードプラン" class="plan-image" src="images/1.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥4,500</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec1">
+                        浴衣を気軽に楽しみたい方や、手ぶらでお出かけしたい方におすすめのプランです。
+                        浴衣一式のレンタルに加え、着付けとヘアセットが含まれています。
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-person-check"></i>
+</div>
+<span class="icon-label" data-i18n="yukataSet">浴衣一式</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<span class="icon-label" data-i18n="hairSet">ヘアセット</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="usageTitle">利用時間</h4>
+<p class="detail-text" data-i18n="usageText">
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="damageTitle">浴衣の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="damageText">
+                                お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">メイクアップ</h5>
+<p class="option-desc" data-i18n="makeupDesc">
+                                        プロのスタッフがお客さまの雰囲気やご要望に合わせて
+                                        メイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- ================= PLAN 2 ================= -->
+<article class="plan-card" id="plan2">
+<h2 class="plan-title">シンプルプラン</h2>
+<div class="card-img-wrapper">
+<img alt="シンプルプラン" class="plan-image" src="images/plan 2 image.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥3,500</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec2">
+                        浴衣を気軽に着たい方や、自分でヘアセットはしたい方におすすめのプランです。
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-person-check"></i>
+</div>
+<span class="icon-label" data-i18n="yukataSet">浴衣一式</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="usageTitle">利用時間</h4>
+<p class="detail-text" data-i18n="usageText">
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="damageTitle">浴衣の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="damageText">
+                                お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ヘアセット</h5>
+<p class="option-desc" data-i18n="hairDesc">
+                                        浴衣やお客さまの雰囲気にあわせて、
+                                        スタッフがヘアアレンジを行います。
+                                        アップスタイルから編みおろしまで、
+                                        ご要望に合わせたスタイルに仕上げます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">メイクアップ</h5>
+<p class="option-desc" data-i18n="makeupDesc">
+                                        プロのスタッフがお客さまの雰囲気やご要望に合わせて
+                                        メイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-flower1"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">髪飾り貸出</h5>
+<p class="option-desc" data-i18n="hairAccessoryDesc">
+                                        浴衣姿をより華やかに彩る髪飾りをご用意しております。
+                                        何点お選びいただいても料金は一律ですので、
+                                        お好みの髪飾りを自由に組み合わせてお楽しみいただけます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice3">一律 ￥3,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-bag-heart"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">和装小物貸出</h5>
+<p class="option-desc" data-i18n="waAccessoryDesc">
+                                        浴衣姿をより華やかに彩る和装小物をご用意しております。
+                                        何点お選びいただいても料金は一律ですので、
+                                        お好みの和装小物を自由に組み合わせてお楽しみいただけます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice3">一律 ￥3,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- ================= PLAN 3 ================= -->
+<article class="plan-card" id="plan3">
+<h2 class="plan-title">プレミアムプラン</h2>
+<div class="card-img-wrapper">
+<img alt="プレミアムプラン" class="plan-image" src="images/plan3.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥5,500</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec3">
+                        浴衣に合わせたヘアセットやメイクで、
+                        いつもより特別感を味わいたい方におすすめのプランです。
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-person-check"></i>
+</div>
+<span class="icon-label" data-i18n="yukataSet">浴衣一式</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<span class="icon-label" data-i18n="hairSet">ヘアセット</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<span class="icon-label" data-i18n="makeup">メイクアップ</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="usageTitle">利用時間</h4>
+<p class="detail-text" data-i18n="usageText">
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="damageTitle">浴衣の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="damageText">
+                                お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- ================= PLAN 4 ================= -->
+<article class="plan-card" id="plan4">
+<h2 class="plan-title">ペアプラン</h2>
+<div class="card-img-wrapper">
+<img alt="ペアプラン" class="plan-image" src="images/plan4.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥8,500</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec4">
+                        カップルやご友人同士2名様でお得に浴衣を楽しみたい方におすすめのプランです。
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-people"></i>
+</div>
+<span class="icon-label" data-i18n="yukataSet">浴衣一式</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<span class="icon-label" data-i18n="hairSet">ヘアセット</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="usageTitle">利用時間</h4>
+<p class="detail-text" data-i18n="usageText">
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="damageTitle">浴衣の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="damageText">
+                                お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">メイクアップ</h5>
+<p class="option-desc" data-i18n="makeupDesc">
+                                        プロのスタッフがお客さまの雰囲気やご要望に合わせて
+                                        メイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- ================= PLAN 5 ================= -->
+<article class="plan-card" id="plan5">
+<h2 class="plan-title">グループプラン</h2>
+<div class="card-img-wrapper">
+<img alt="グループプラン" class="plan-image" src="images/plan5.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥25,000</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec5">
+                        ご家族やご友人など、グループで浴衣を楽しみたい方におすすめのプランです。(6名様まで)
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-people"></i>
+</div>
+<span class="icon-label" data-i18n="yukataSet">浴衣一式</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<span class="icon-label" data-i18n="hairSet">ヘアセット</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="usageTitle">利用時間</h4>
+<p class="detail-text" data-i18n="usageText">
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="damageTitle">浴衣の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="damageText">
+                                お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">メイクアップ</h5>
+<p class="option-desc" data-i18n="makeupDesc">
+                                        プロのスタッフがお客さまの雰囲気やご要望に合わせて
+                                        メイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- ================= PLAN 6 ================= -->
+<article class="plan-card" id="plan6">
+<h2 class="plan-title">着付けプラン</h2>
+<div class="card-img-wrapper">
+<img alt="着付けプラン" class="plan-image" src="images/plan6.png"/>
+<a class="vertical-yoyaku-tag" href="yoyaku.html">
+<i class="bi bi-calendar-check"></i>
+<span>予約はこちらから</span>
+</a>
+</div>
+<div class="price-container">
+<div class="price-amount">￥3,000</div>
+<span class="tax-label" data-i18n="tax">(税込)</span>
+</div>
+<div class="pink-divider"></div>
+<div class="block-title" data-i18n="recommended">こんな人におすすめ</div>
+<p class="block-desc text-center" data-i18n="planRec6">
+                        ご自身の浴衣をお持ちで、着付けのみをプロにお任せしたい方のためのプランです。
+                    </p>
+<div class="center-btn-wrap">
+<a class="pink-pill-btn" href="yoyaku.html">
+                            ご予約はこちらから
+                        </a>
+</div>
+<div class="block-title" data-i18n="included">プランに含まれるもの</div>
+<div class="icons-flex-row">
+<div class="icon-item">
+<div class="pink-circle-icon">
+<i class="bi bi-magic"></i>
+</div>
+<span class="icon-label" data-i18n="dressing">着付け</span>
+</div>
+</div>
+<div class="plan-details-box">
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="durationTitle">所要時間</h4>
+<p class="detail-text" data-i18n="durationText">
+                                受付からご出発まで45分～60分程度となります。<br/>
+                                ご予約人数や当日の混雑状況により前後する場合がございます。
+                                あらかじめご了承ください。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="returnTitle">返却について</h4>
+<p class="detail-text" data-i18n="returnText">
+                                帯や腰ひも、その他の着付け小物をレンタルされている場合は、
+                                ご来店後に浴衣をお脱ぎいただき、レンタル品一式をご返却ください。<br/>
+                                髪飾りをレンタルされている場合は、髪飾りのみ取り外していただき、
+                                自然な状態に整えてからお帰りいただけます。
+                                レンタル品がない場合は、手続き後そのまま浴衣姿でお帰りいただくことも可能です。<br/><br/>
+                                貸し出し時間は最大5時間です。<br/>
+                                延長される場合は10分ごとに500円いただいております。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="cancelTitle">キャンセルについて</h4>
+<p class="detail-text" data-i18n="cancelText">
+                                前日迄のキャンセルはWEB上にてお願い致します。
+                                当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。
+                                当日のキャンセルはお電話でご連絡ください。
+                                無断キャンセルはキャンセル料を頂戴致します。
+                            </p>
+</div>
+<div class="detail-section">
+<h4 class="detail-title" data-i18n="rentalDamageTitle">レンタル品の破損や汚れについて</h4>
+<p class="detail-text" data-i18n="rentalDamageText">
+                                レンタル品を汚されてしまったり破損してしまった場合、
+                                基本はクリーニング代や修理費等はいただいておりません。
+                                ただし修復不可能、または意図的で過度な汚れ・破損は
+                                お着物を買取していただく場合がございます。
+                            </p>
+</div>
+<div class="options-section">
+<h3 class="options-main-title" data-i18n="options">おすすめのオプション</h3>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-scissors"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ヘアセット</h5>
+<p class="option-desc" data-i18n="hairDesc">
+                                        浴衣やお客さまの雰囲気にあわせて、
+                                        スタッフがヘアアレンジを行います。
+                                        アップスタイルから編みおろしまで、
+                                        ご要望に合わせたスタイルに仕上げます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-palette"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">メイクアップ</h5>
+<p class="option-desc" data-i18n="makeupDesc">
+                                        プロのスタッフがお客さまの雰囲気やご要望に合わせて
+                                        メイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-flower1"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">髪飾り貸出</h5>
+<p class="option-desc" data-i18n="hairAccessoryDesc">
+                                        浴衣姿をより華やかに彩る髪飾りをご用意しております。
+                                        何点お選びいただいても料金は一律ですので、
+                                        お好みの髪飾りを自由に組み合わせてお楽しみいただけます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice3">一律 ￥3,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-bag-heart"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">和装小物貸出</h5>
+<p class="option-desc" data-i18n="waAccessoryDesc">
+                                        浴衣姿をより華やかに彩る和装小物をご用意しております。
+                                        何点お選びいただいても料金は一律ですので、
+                                        お好みの和装小物を自由に組み合わせてお楽しみいただけます。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice3">一律 ￥3,000</div>
+</div>
+</div>
+<div class="option-item">
+<div class="pink-circle-icon">
+<i class="bi bi-hand-index-thumb"></i>
+</div>
+<div class="option-info">
+<h5 class="option-name">ネイルチップ装着</h5>
+<p class="option-desc" data-i18n="nailDesc">
+                                        お好みのネイルチップをスタッフが丁寧に装着いたします。
+                                        浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、
+                                        特別な一日を彩ります。
+                                    </p>
+<div class="option-price" data-i18n="optionPrice1">一律 ￥1,000</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- ================= 3. FOOTER ================= -->
+<footer class="site-footer">
+<div class="footer-heading-top" id="t-banner-title">浴衣レンタルショップ</div>
+<div class="footer-main-title">SaKuRa</div>
+<div class="footer-sub-kana">さくら</div>
+<div class="footer-content-grid">
+<div class="footer-left-col">
+<a href="first.html" id="t-top-page">トップページ</a>
+<a href="faq.html" id="t-faq">よくある質問はこちら</a>
+<br/>
+<p>
+                    〒113-0033<br/>
+<span class="underline-text">
+                        東京都文京区本郷3-23-16
+                    </span><br/>
+                    Tel.03-1234-5678<br/>
+                    123-4567-8910
+                </p>
+</div>
+<div class="footer-right-col">
+<p id="t-business-hours">
+                    (10:00～18:00)<br/>
+                    営業期間中は年中無休<br/>
+                    6月～9月のみ営業
+                </p>
+<a class="footer-yoyaku-btn" href="yoyaku.html" id="t-footer-reserve">
+                    ご予約はこちらから
+                </a>
+</div>
+</div>
+</footer>
+<!-- ================= FIXED BOTTOM NAV ================= -->
+<nav class="bottom-nav-bar">
+<button type="button" id="site-menu-btn" class="nav-tab" onclick="toggleSiteMenu()"><i class="bi bi-list"></i><span data-i18n="menu">Menu</span></button>
+<a class="nav-tab" href="first.html"><i class="bi bi-house-door"></i><span data-i18n="home">Home</span></a>
+<a class="nav-tab" href="plans.html"><i class="bi bi-book"></i><span data-i18n="plans">Plans</span></a>
+<a class="nav-tab" href="yoyaku.html"><i class="bi bi-calendar-check"></i><span data-i18n="yoyakuNav">予約</span></a>
+</nav>
+<!-- ================= LANGUAGE + SLIDER SCRIPT ================= -->
+<script>const translations = {
+  ja: {
+    topLang:"Language", planHead:"プラン一覧", faq:"よくある質問はこちら", bannerTitle:"浴衣レンタルショップ", topPage:"トップページ", businessHours:"(10:00～18:00)<br>営業期間中は年中無休<br>6月～9月のみ営業", footerReserve:"ご予約はこちらから",
+    recommended:"こんな人におすすめ", included:"プランに含まれるもの", options:"おすすめのオプション", durationTitle:"所要時間", usageTitle:"利用時間", cancelTitle:"キャンセルについて", damageTitle:"浴衣の破損や汚れについて", returnTitle:"返却について", rentalDamageTitle:"レンタル品の破損や汚れについて", yukataSet:"浴衣一式", dressing:"着付け", hairSet:"ヘアセット", makeup:"メイクアップ", tax:"(税込)",
+    durationText:"受付からご出発まで45分～60分程度となります。<br>ご予約人数や当日の混雑状況により前後する場合がございます。<br>あらかじめご了承ください。", usageText:"貸し出し時間は最大5時間です。<br>延長される場合は10分ごとに500円いただいております。", cancelText:"前日迄のキャンセルはWEB上にてお願い致します。<br>当日のキャンセルも天候や体調など、やむを得ない場合は一度ご相談ください。<br>当日のキャンセルはお電話でご連絡ください。<br>無断キャンセルはキャンセル料を頂戴致します。", damageText:"お着物を汚されてしまった場合、基本はクリーニング代等いただいておりません。<br>ただし修復不可能、または意図的で過度な汚れ・破損は<br>お着物を買取していただく場合がございます。", returnText:"帯や腰ひも、その他の着付け小物をレンタルされている場合は、ご来店後に浴衣をお脱ぎいただき、レンタル品一式をご返却ください。<br>髪飾りをレンタルされている場合は、髪飾りのみ取り外していただき、自然な状態に整えてからお帰りいただけます。<br>レンタル品がない場合は、手続き後そのまま浴衣姿でお帰りいただくことも可能です。<br><br>貸し出し時間は最大5時間です。<br>延長される場合は10分ごとに500円いただいております。", rentalDamageText:"レンタル品を汚されてしまったり破損してしまった場合、基本はクリーニング代や修理費等はいただいておりません。<br>ただし修復不可能、または意図的で過度な汚れ・破損は<br>お着物を買取していただく場合がございます。",
+    planRec1:"浴衣を気軽に楽しみたい方や、手ぶらでお出かけしたい方におすすめのプランです。<br>浴衣一式のレンタルに加え、着付けとヘアセットが含まれています。", planRec2:"浴衣を気軽に着たい方や、自分でヘアセットをしたい方におすすめのプランです。", planRec3:"浴衣に合わせたヘアセットやメイクで、いつもより特別感を味わいたい方におすすめのプランです。", planRec4:"カップルやご友人同士2名様でお得に浴衣を楽しみたい方におすすめのプランです。", planRec5:"ご家族やご友人など、グループで浴衣を楽しみたい方におすすめのプランです。(6名様まで)", planRec6:"ご自身の浴衣をお持ちで、着付けのみをプロにお任せしたい方のためのプランです.",
+    makeupDesc:"プロのスタッフがお客さまの雰囲気やご要望に合わせてメイクを仕上げます。ナチュラルメイクから華やかなメイクまで対応しています。", nailDesc:"お好みのネイルチップをスタッフが丁寧に装着いたします。浴衣やコーディネートに合わせて、指先まで華やかに仕上げ、特別な一日を彩ります。", hairDesc:"浴衣やお客さまの雰囲気にあわせて、スタッフがヘアアレンジを行います。アップスタイルから編みおろしまで、ご要望に合わせたスタイルに仕上げます。", hairAccessoryDesc:"浴衣姿をより華やかに彩る髪飾りをご用意しております。何点お選びいただいても料金は一律ですので、お好みの髪飾りを自由に組み合わせてお楽しみいただけます。", waAccessoryDesc:"浴衣姿をより華やかに彩る和装小物をご用意しております。何点お選びいただいても料金は一律ですので、お好みの和装小物を自由に組み合わせてお楽しみいただけます。", optionPrice1:"一律 ￥1,000", optionPrice3:"一律 ￥3,000", menu:"メニュー", home:"ホーム", plans:"プラン", yoyakuNav:"予約"
+  },
+  en: {
+    topLang:"Language", planHead:"Plan List", faq:"FAQ", bannerTitle:"Yukata Rental Shop", topPage:"Home", businessHours:"(10:00–18:00)<br>Open every day during the season<br>Open from June to September only", footerReserve:"Book Now", recommended:"Recommended for", included:"What's Included", options:"Recommended Options", durationTitle:"Time Required", usageTitle:"Rental Time", cancelTitle:"Cancellation", damageTitle:"Damage or Stains", returnTitle:"Return", rentalDamageTitle:"Damage or Stains to Rental Items", yukataSet:"Yukata Set", dressing:"Yukata Dressing", hairSet:"Hair Styling", makeup:"Makeup", tax:"(Tax included)",
+    durationText:"It takes approximately 45–60 minutes from check-in to departure.<br>The time may vary depending on the number of reservations and how busy the shop is.<br>Thank you for your understanding.", usageText:"The rental period is up to 5 hours.<br>An extension costs ¥500 for every additional 10 minutes.", cancelText:"Cancellations up to the day before should be made online.<br>For same-day cancellations due to unavoidable reasons such as weather or health, please contact us first.<br>For same-day cancellations, please call us.<br>A cancellation fee will be charged for no-show cancellations.", damageText:"Normally, we do not charge cleaning fees if the kimono gets dirty.<br>However, if the damage is irreparable or the item is intentionally and excessively stained or damaged,<br>you may be required to purchase the kimono.", returnText:"If you have rented an obi, waist cords, or other dressing accessories, please take off the yukata after returning to the shop and return all rental items.<br>If you have rented hair accessories, please remove only the hair accessories and leave them in a natural condition before leaving.<br>If you have no rental items, you may leave wearing the yukata after completing the procedure.<br><br>The rental period is up to 5 hours.<br>An extension costs ¥500 for every additional 10 minutes.", rentalDamageText:"Normally, we do not charge cleaning or repair fees if rental items become dirty or damaged.<br>However, if the damage is irreparable or the item is intentionally and excessively stained or damaged,<br>you may be required to purchase the kimono.",
+    planRec1:"Recommended for anyone who wants to enjoy a yukata casually or go out without bringing anything.<br>The rental includes a complete yukata set, dressing, and hair styling.", planRec2:"Recommended for anyone who wants to wear a yukata casually and style their own hair.", planRec3:"Recommended for anyone who wants to feel extra special with hair styling and makeup to match their yukata.", planRec4:"Recommended for couples or two friends who want to enjoy yukata together at a great price.", planRec5:"Recommended for families or groups of friends who want to enjoy yukata together. (Up to 6 people)", planRec6:"Recommended for anyone who already owns a yukata and wants a professional to handle only the dressing.",
+    makeupDesc:"Our professional staff will create makeup that matches your style and preferences, from natural to glamorous looks.", nailDesc:"Our staff will carefully apply your chosen nail tips. We will coordinate them with your yukata and outfit to add a beautiful finishing touch to your special day.", hairDesc:"Our staff will style your hair to match your yukata and overall look. We can create styles ranging from updos to braided-down styles according to your preference.", hairAccessoryDesc:"We offer beautiful hair accessories to make your yukata look even more elegant. The price is fixed regardless of how many pieces you choose, so you can freely mix and match them.", waAccessoryDesc:"We offer traditional Japanese accessories to complement your yukata. The price is fixed regardless of how many pieces you choose, so you can freely mix and match them.", optionPrice1:"¥1,000", optionPrice3:"¥3,000", menu:"Menu", home:"Home", plans:"Plans", yoyakuNav:"Reservation"
+  },
+  ur: {
+    topLang:"Language", planHead:"Plans ki Fehrist", faq:"Aksar Poochay Janay Walay Sawalat", bannerTitle:"Yukata Rental Shop", topPage:"Home", businessHours:"(10:00–18:00)<br>Season ke douran rozana khula hai<br>Sirf June se September tak khula hai", footerReserve:"Abhi Book Karein", recommended:"Kin logon ke liye behtareen hai", included:"Plan mein shamil cheezen", options:"Recommended Options", durationTitle:"Darkaar Waqt", usageTitle:"Rental ka Waqt", cancelTitle:"Cancellation ke bare mein", damageTitle:"Yukata ke Damage ya Ganda honay ke bare mein", returnTitle:"Wapsi ke bare mein", rentalDamageTitle:"Rental Items ke Damage ya Ganda honay ke bare mein", yukataSet:"Mukammal Yukata Set", dressing:"Yukata Pehnanay ki Service", hairSet:"Hair Styling", makeup:"Makeup", tax:"(Tax shamil)",
+    durationText:"Check-in se departure tak taqreeban 45–60 minutes lagte hain.<br>Reservations ki tadaad aur us din ki rush ke mutabiq waqt kam ya zyada ho sakta hai.<br>Meherbani karke pehle se samajh lein.", usageText:"Rental ka waqt zyada se zyada 5 ghante hai.<br>Extension ki surat mein har 10 minutes ke liye ¥500 liye jayenge.", cancelText:"Pichlay din tak cancellation website par karne ki darkhwast hai.<br>Agar mausam ya tabiyat ki wajah se same-day cancellation zaroori ho to pehle hum se mashwara karein.<br>Same-day cancellation ke liye phone par rabta karein.<br>Baghair bataye cancellation par cancellation fee li jayegi.", damageText:"Agar yukata ganda ho jaye to aam tor par cleaning fee nahi li jati.<br>Lekin agar damage repair na ho sakay, ya jaan boojh kar bohat zyada ganda ya damage kiya gaya ho,<br>to aap ko yukata khareedna par sakta hai.", returnText:"Agar aap ne obi, waist cords ya dressing ki doosri cheezen rent ki hain to shop wapas aakar yukata utar kar tamam rental items wapas karein.<br>Agar hair accessories rent ki hain to sirf unhein utar kar baal natural halat mein set karke ja sakte hain.<br>Agar koi rental item nahi hai to procedure ke baad yukata pehne hue bhi ja sakte hain.<br><br>Rental ka waqt zyada se zyada 5 ghante hai.<br>Extension ke liye har 10 minutes par ¥500 liye jayenge.", rentalDamageText:"Agar rental item ganda ya damage ho jaye to aam tor par cleaning ya repair fee nahi li jati.<br>Lekin agar damage repair na ho sakay, ya jaan boojh kar bohat zyada ganda ya damage kiya gaya ho,<br>to aap ko yukata khareedna par sakta hai.",
+    planRec1:"Un logon ke liye jo yukata asani se enjoy karna chahte hain ya bina samaan laye bahar jana chahte hain.<br>Is plan mein complete yukata set, dressing aur hair styling shamil hai.", planRec2:"Un logon ke liye jo yukata asani se pehnna aur apne baal khud style karna chahte hain.", planRec3:"Un logon ke liye jo yukata ke saath hair styling aur makeup ke zariye apne din ko aur special banana chahte hain.", planRec4:"Couples ya do friends ke liye jo achi price par saath yukata enjoy karna chahte hain.", planRec5:"Family ya friends ke group ke liye jo mil kar yukata enjoy karna chahte hain. (6 logon tak)", planRec6:"Un logon ke liye jinke paas apna yukata hai aur sirf professional dressing service chahiye.",
+    makeupDesc:"Professional staff aap ke style aur pasand ke mutabiq makeup karega, natural se glamorous look tak.", nailDesc:"Staff aap ki pasand ke nail tips ehtiyat se lagayega. Yukata aur outfit ke saath match karke aap ke special din ko aur khoobsurat banaya jayega.", hairDesc:"Staff aap ke yukata aur overall look ke mutabiq hair styling karega. Aap ki pasand ke mutabiq updo se braided style tak banaya ja sakta hai.", hairAccessoryDesc:"Yukata look ko aur khoobsurat banane ke liye hair accessories available hain. Jitne pieces bhi choose karein, price fixed hai, is liye aap apni pasand se mix aur match kar sakte hain.", waAccessoryDesc:"Yukata ke saath match karne ke liye traditional Japanese accessories available hain. Jitne pieces bhi choose karein, price fixed hai aur aap freely mix aur match kar sakte hain.", optionPrice1:"¥1,000", optionPrice3:"¥3,000", menu:"Menu", home:"Home", plans:"Plans", yoyakuNav:"Yoyaku"
+  }
+};
+
+function toggleLangMenu(){ document.getElementById('lang-menu').classList.toggle('show'); }
+
+function selectLang(lang){
+  const t=translations[lang];
+  document.documentElement.lang=lang==='ur'?'en':lang;
+  document.documentElement.dir='ltr';
+  document.getElementById('lang-top-btn').innerHTML='<i class="bi bi-globe"></i> '+t.topLang;
+  const idMap={'t-plan-head':'planHead','t-faq':'faq','t-banner-title':'bannerTitle','t-top-page':'topPage','t-business-hours':'businessHours','t-footer-reserve':'footerReserve'};
+  Object.keys(idMap).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[idMap[id]];});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.getAttribute('data-i18n');if(t[key]!==undefined)el.innerHTML=t[key];});
+  const planTitles={ja:['スタンダードプラン','シンプルプラン','プレミアムプラン','ペアプラン','グループプラン','着付けプラン'],en:['Standard Plan','Simple Plan','Premium Plan','Pair Plan','Group Plan','Dressing Plan'],ur:['Standard Plan','Simple Plan','Premium Plan','Pair Plan','Group Plan','Dressing Plan']};
+  document.querySelectorAll('.plan-title').forEach((el,i)=>el.textContent=planTitles[lang][i]);
+  document.querySelectorAll('.vertical-yoyaku-tag span').forEach(el=>el.textContent=lang==='ja'?'予約はこちらから':lang==='en'?'Book here':'Yahan se Book Karein');
+  document.querySelectorAll('.pink-pill-btn').forEach(el=>el.textContent=lang==='ja'?'ご予約はこちらから':lang==='en'?'Book Now':'Abhi Book Karein');
+  const optionNames={ja:['メイクアップ','ネイルチップ装着','ヘアセット','髪飾り貸出','和装小物貸出'],en:['Makeup','Nail Tips','Hair Styling','Hair Accessories Rental','Japanese Accessories Rental'],ur:['Makeup','Nail Tips','Hair Styling','Hair Accessories Rental','Japanese Accessories Rental']};
+  const optionMap={'メイクアップ':0,'ネイルチップ装着':1,'ヘアセット':2,'髪飾り貸出':3,'和装小物貸出':4};
+  document.querySelectorAll('.option-name').forEach(el=>{const orig=el.dataset.origText||el.textContent.trim();el.dataset.origText=orig;if(optionMap[orig]!==undefined)el.textContent=optionNames[lang][optionMap[orig]];});
+  document.querySelectorAll('.option-price').forEach(el=>{el.textContent=el.dataset.i18n==='optionPrice3'?t.optionPrice3:t.optionPrice1;});
+  document.querySelectorAll('.bottom-nav-bar [data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+  document.getElementById('lang-menu').classList.remove('show');
+}
+
+const slider=document.getElementById('sliderContainer'),prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn');
+let autoScrollTimer;const scrollAmount=340;
+function startAutoScroll(){clearInterval(autoScrollTimer);autoScrollTimer=setInterval(()=>{if(slider.scrollLeft+slider.clientWidth>=slider.scrollWidth-5)slider.scrollTo({left:0,behavior:'smooth'});else slider.scrollBy({left:scrollAmount,behavior:'smooth'});},3500);}
+function stopAutoScroll(){clearInterval(autoScrollTimer);}
+prevBtn.addEventListener('click',()=>{stopAutoScroll();slider.scrollBy({left:-scrollAmount,behavior:'smooth'});startAutoScroll();});
+nextBtn.addEventListener('click',()=>{stopAutoScroll();slider.scrollBy({left:scrollAmount,behavior:'smooth'});startAutoScroll();});
+slider.addEventListener('mouseenter',stopAutoScroll);slider.addEventListener('mouseleave',startAutoScroll);slider.addEventListener('touchstart',stopAutoScroll);slider.addEventListener('touchend',startAutoScroll);
+document.addEventListener('click',e=>{const menu=document.getElementById('lang-menu'),btn=document.getElementById('lang-top-btn');if(menu&&!menu.contains(e.target)&&!btn.contains(e.target))menu.classList.remove('show');});
+document.addEventListener('DOMContentLoaded',()=>{selectLang('ja');startAutoScroll();});
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("site-menu-panel");
+    const menuBtn = document.getElementById("site-menu-btn");
+    if (menu && menuBtn && !menu.contains(e.target) && !menuBtn.contains(e.target)){
+        menu.classList.remove("show");
+    }
+});
+
+
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+
+</script>
+
+</div>
+
+
+</div>
+<!-- UNIVERSAL MENU PANEL -->
+<div class="site-menu-panel" id="site-menu-panel">
+    
+    <a href="first.html">ホーム</a>
+    <a href="plans.html">プラン</a>
+    <a href="yoyaku.html">予約</a>
+    <button type="button" onclick="toggleLangMenu(); closeSiteMenu();">言語</button>
+    <div class="menu-language-options">
+        <button type="button" onclick="selectLang('ja'); closeSiteMenu();">日本語</button>
+        <button type="button" onclick="selectLang('en'); closeSiteMenu();">英語</button>
+        <button type="button" onclick="selectLang('ur'); closeSiteMenu();">ウルドゥー</button>
+    </div>
+</div>
+</body>
+</html>

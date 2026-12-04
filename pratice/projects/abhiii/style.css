@@ -1,0 +1,3192 @@
+/* =========================================================
+   SAKURA - HOME PAGE
+   FULL PC / DESKTOP CSS
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN",
+    sans-serif;
+  background: #ffffff;
+  color: #222;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.top-header {
+  width: 100%;
+  height: 78px;
+
+  background: #f9d9ee;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 55px;
+
+  position: relative;
+  z-index: 50;
+}
+
+.brand-name {
+  font-family: "Times New Roman", "Yu Mincho", serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.lang-switch-top {
+  position: relative;
+}
+
+.lang-dropdown-btn {
+  border: none;
+  background: #ffffff;
+
+  border-radius: 30px;
+
+  padding: 10px 22px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.lang-dropdown-btn:hover {
+  background: #f4c8e3;
+}
+
+
+/* =========================================================
+   LANGUAGE MENU
+   ========================================================= */
+
+.lang-menu {
+  display: none;
+
+  position: absolute;
+  right: 0;
+  top: 48px;
+
+  width: 180px;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+
+  padding: 8px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  z-index: 100;
+}
+
+.lang-menu.show {
+  display: block;
+}
+
+.lang-option {
+  width: 100%;
+
+  border: none;
+  background: #ffffff;
+
+  padding: 13px;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+}
+
+.lang-option:hover {
+  background: #f9e2ef;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero-wrapper {
+  width: 100%;
+  height: 650px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  display: block;
+}
+
+
+/* White curved shape */
+.curved-overlay {
+  position: absolute;
+
+  width: 120%;
+  height: 280px;
+
+  left: -10%;
+  bottom: -170px;
+
+  background: #ffffff;
+
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+
+/* =========================================================
+   FLOATING RESERVATION BUTTON
+   ========================================================= */
+
+.floating-reserve-btn {
+  position: fixed;
+
+  right: 0;
+  top: 40%;
+
+  z-index: 1000;
+
+  width: 58px;
+  min-height: 150px;
+
+  background: #f7c9e7;
+
+  border-radius: 32px 0 0 32px;
+
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 12px;
+
+  font-size: 14px;
+  letter-spacing: 2px;
+
+  box-shadow: -3px 4px 15px rgba(0, 0, 0, 0.08);
+
+  transition: 0.25s ease;
+}
+
+.floating-reserve-btn:hover {
+  width: 70px;
+}
+
+
+/* =========================================================
+   COMMON SECTION TITLE
+   ========================================================= */
+
+.section-title {
+  text-align: center;
+
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+
+  font-size: 29px;
+
+  font-weight: 400;
+
+  letter-spacing: 4px;
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
+/* ================= ABOUT ================= */
+
+/* ================= ABOUT ================= */
+
+/* ================= ABOUT ================= */
+
+.about-section {
+  padding: 80px 20px 100px;
+  background: #fff;
+}
+
+.about-section .section-title {
+  margin-bottom: 70px;
+}
+
+.about-block {
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto 100px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* 1st: IMAGE LEFT / TEXT RIGHT */
+.about-block:first-of-type {
+  flex-direction: row;
+}
+
+/* 2nd: TEXT LEFT / IMAGE RIGHT */
+.about-block:nth-of-type(2) {
+  flex-direction: row-reverse;
+}
+
+.about-img {
+  width: 400px;
+  height: 330px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.about-block > div {
+  width: 400px;
+  flex-shrink: 0;
+}
+
+/* FIRST TEXT: thora neeche */
+.about-block:first-of-type > div {
+  transform: translateY(35px);
+}
+
+/* SECOND TEXT: left side */
+.about-block:nth-of-type(2) > div {
+  transform: none;
+}
+
+.about-heading {
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 22px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.about-desc {
+  width: 100%;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0;
+}
+
+.about-block:nth-of-type(2) {
+  flex-direction: row;
+}
+/* =========================================================
+   PLANS
+   ========================================================= */
+
+.plans-wrapper {
+  width: 100%;
+
+  padding: 80px 50px 120px;
+
+  background: #ffffff;
+}
+
+.plans-wrapper .section-title {
+  margin-bottom: 55px;
+}
+
+
+/* Horizontal scroll */
+.plans-scroll-container {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 15px 10px 35px;
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #d8b5c9 transparent;
+
+  cursor: grab;
+}
+
+.home-scroll-container:active {
+  cursor: grabbing;
+}
+
+.home-scroll-container::-webkit-scrollbar {
+  height: 7px;
+}
+
+.home-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.home-scroll-container::-webkit-scrollbar-thumb {
+  background: #d8b5c9;
+
+  border-radius: 20px;
+}
+
+.home-horizontal-row {
+  display: flex;
+
+  gap: 35px;
+
+  width: max-content;
+
+  padding: 0 20px;
+}
+
+
+/* =========================================================
+   PLAN CARD
+   ========================================================= */
+
+.home-card {
+  width: 300px;
+  min-width: 300px;
+  height: 480px !important;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,.17);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.home-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #fff;
+}
+
+.home-card-title {
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 18px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.home-card-price {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+.home-card-desc {
+  width: 87%;
+  min-height: 55px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.home-btn-detail {
+  background: #ddd;
+  border-radius: 20px;
+  padding: 7px 23px;
+  font-size: 12px;
+  margin-top: auto;
+  transition: .25s ease;
+}
+
+.home-btn-detail:hover {
+  background: #f3c5df;
+}
+
+
+/* =========================
+   PLANS SCROLL
+========================= */
+
+.plans-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  padding: 0 10px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.plans-horizontal-row {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding: 0 5px;
+}
+
+
+/* =========================================================
+   SCROLL ARROW
+   ========================================================= */
+
+.scroll-arrow {
+  text-align: center;
+
+  font-size: 28px;
+
+  letter-spacing: 7px;
+
+  margin-top: 30px;
+}
+
+
+/* =========================================================
+   CENTER RESERVATION
+   ========================================================= */
+
+.center-reserve-area {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  padding: 10px 0 120px;
+}
+
+.center-reserve-btn {
+  background: #dddddd;
+
+  border-radius: 30px;
+
+  padding: 14px 34px;
+
+  font-size: 17px;
+
+  transition: 0.25s ease;
+}
+
+.center-reserve-btn:hover {
+  background: #f3c5df;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BEAUTIFUL RESERVATION CALENDAR
+   ========================================================= */
+
+.calendar-section {
+  width: 100%;
+
+  padding: 85px 30px 130px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.calendar-section .section-title {
+  font-size: 30px;
+
+  margin-bottom: 15px;
+}
+
+.calendar-subtext {
+  color: #777777;
+
+  font-size: 14px;
+
+  margin-bottom: 45px;
+}
+
+
+/* =========================================================
+   CALENDAR CARD
+   ========================================================= */
+
+.calendar-card {
+  width: 650px;
+  max-width: 95%;
+
+  margin: 0 auto;
+
+  background: #ffffff;
+
+  border: none;
+
+  border-radius: 25px;
+
+  padding: 30px 32px 35px;
+
+  box-shadow:
+    0 12px 35px rgba(210, 145, 185, 0.18),
+    0 3px 10px rgba(0, 0, 0, 0.06);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   CALENDAR MONTH
+   ========================================================= */
+
+.calendar-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #f8d2e8,
+    #fce8f3
+  );
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  margin-bottom: 22px;
+
+  position: relative;
+}
+
+.calendar-header::before {
+  content: "🌸";
+
+  position: absolute;
+
+  left: 25px;
+
+  font-size: 20px;
+}
+
+.calendar-header::after {
+  content: "🌸";
+
+  position: absolute;
+
+  right: 25px;
+
+  font-size: 20px;
+}
+
+.calendar-header h3 {
+  font-family: "Times New Roman", "Yu Mincho", serif;
+
+  font-size: 25px;
+
+  font-weight: 400;
+
+  letter-spacing: 4px;
+}
+
+
+/* =========================================================
+   WEEKDAYS
+   ========================================================= */
+
+.calendar-weekdays {
+  display: grid;
+
+  grid-template-columns: repeat(7, 1fr);
+
+  background: #fdf0f7;
+
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  margin-bottom: 7px;
+}
+
+.calendar-weekdays div {
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  color: #555555;
+
+  border-right: 1px solid #f0d8e5;
+}
+
+.calendar-weekdays div:last-child {
+  border-right: none;
+}
+
+
+/* Sunday */
+.calendar-weekdays div:first-child {
+  color: #c6819d;
+}
+
+/* Saturday */
+.calendar-weekdays div:last-child {
+  color: #7192b2;
+}
+
+
+/* =========================================================
+   CALENDAR DAYS
+   ========================================================= */
+
+.calendar-days {
+  display: grid;
+
+  grid-template-columns: repeat(7, 1fr);
+
+  gap: 6px;
+}
+
+.calendar-days .day,
+.calendar-days .empty {
+  min-height: 68px;
+
+  border: 1px solid #eee0e8;
+
+  border-radius: 11px;
+
+  padding: 10px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: flex-start;
+
+  position: relative;
+
+  background: #ffffff;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 14px;
+
+  transition:
+    transform 0.2s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Empty cell */
+.calendar-days .empty {
+  background: #fafafa;
+
+  border-color: transparent;
+}
+
+
+/* Clickable date */
+.calendar-days .day {
+  cursor: pointer;
+}
+
+
+/* Hover */
+.calendar-days .day:hover {
+  background: #fce5f2;
+
+  border-color: #eeb5d2;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 15px rgba(218, 140, 184, 0.20);
+}
+
+
+/* Click */
+.calendar-days .day:active {
+  transform: scale(0.95);
+}
+
+
+/* =========================================================
+   AVAILABLE DATE
+   ========================================================= */
+
+.calendar-days .day.available::after {
+  content: "○";
+
+  position: absolute;
+
+  right: 9px;
+
+  bottom: 7px;
+
+  font-size: 12px;
+
+  color: #77ae8d;
+}
+
+
+/* =========================================================
+   UNAVAILABLE DATE
+   ========================================================= */
+
+.calendar-days .day.unavailable {
+  background: #f3f3f3;
+
+  color: #aaaaaa;
+
+  cursor: not-allowed;
+}
+
+.calendar-days .day.unavailable:hover {
+  transform: none;
+
+  background: #f3f3f3;
+
+  border-color: #eeeeee;
+
+  box-shadow: none;
+}
+
+.calendar-days .day.unavailable::after {
+  content: "×";
+
+  position: absolute;
+
+  right: 9px;
+
+  bottom: 6px;
+
+  font-size: 13px;
+
+  color: #bbbbbb;
+}
+
+
+/* =========================================================
+   SELECTED DATE
+   ========================================================= */
+
+.calendar-days .day.selected {
+  background: #eeb8d6;
+
+  border-color: #eeb8d6;
+
+  color: #ffffff;
+
+  box-shadow: 0 6px 16px rgba(210, 125, 170, 0.25);
+}
+
+.calendar-days .day.selected::after {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   DATE COLORS
+   ========================================================= */
+
+.calendar-days .day:nth-child(7n + 1) {
+  color: #c6819d;
+}
+
+.calendar-days .day:nth-child(7n) {
+  color: #7192b2;
+}
+
+.calendar-days .day.selected:nth-child(7n + 1),
+.calendar-days .day.selected:nth-child(7n) {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   CALENDAR LEGEND
+   ========================================================= */
+
+.calendar-card::after {
+  content: "○ 予約可能　　× 予約不可";
+
+  display: block;
+
+  margin-top: 25px;
+
+  color: #777777;
+
+  font-size: 12px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   ACCESS
+   ========================================================= */
+
+.access-section {
+  width: 100%;
+
+  padding: 85px 30px 125px;
+
+  text-align: center;
+
+  background: #ffffff;
+}
+
+.access-section .section-title {
+  margin-bottom: 45px;
+}
+
+.map-box-img {
+  width: 700px;
+  max-width: 90%;
+
+  height: 390px;
+
+  object-fit: cover;
+
+  display: block;
+
+  margin: 0 auto 38px;
+}
+
+.address-details {
+  font-size: 18px;
+
+  line-height: 2;
+
+  margin-bottom: 50px;
+}
+
+
+/* =========================================================
+   STATION CARD
+   ========================================================= */
+
+.station-card {
+  width: 720px;
+  max-width: 90%;
+
+  min-height: 390px;
+
+  background: #fbd5ed;
+
+  border-radius: 38px;
+
+  margin: 0 auto;
+
+  padding: 80px 50px 35px;
+
+  position: relative;
+}
+
+.station-avatar {
+  position: absolute;
+
+  top: -65px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 130px;
+
+  height: 130px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 5px solid #ffffff;
+}
+
+.station-info {
+  font-size: 18px;
+
+  line-height: 2;
+}
+
+.station-info strong {
+  font-weight: 500;
+
+  font-size: 19px;
+}
+
+.parking-note {
+  font-size: 12px;
+
+  line-height: 1.8;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+   FOOTER / INFO BANNER
+   ========================================================= */
+
+.info-banner {
+  width: 100%;
+
+  background: #fbd5ed;
+
+  padding: 70px 80px 105px;
+}
+
+.banner-title {
+  text-align: center;
+
+  font-family: "Yu Mincho", serif;
+
+  font-size: 30px;
+
+  letter-spacing: 4px;
+}
+
+.banner-sub {
+  text-align: center;
+
+  font-family: "Times New Roman", serif;
+
+  font-size: 45px;
+
+  margin-top: 3px;
+}
+
+.banner-sub span {
+  font-family: "Yu Gothic", sans-serif;
+
+  font-size: 15px;
+
+  margin-left: 8px;
+}
+
+.banner-content {
+  max-width: 1000px;
+
+  margin: 50px auto 0;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 70px;
+}
+
+.banner-left,
+.banner-right {
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.nav-link {
+  font-size: 14px;
+
+  text-decoration: underline;
+}
+
+.address {
+  margin-top: 12px;
+}
+
+.business-hours {
+  text-align: right;
+}
+
+.reserve-link {
+  display: block;
+
+  text-align: right;
+
+  margin-top: 15px;
+}
+
+.reserve-btn {
+  display: inline-block;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  padding: 8px 22px;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   BOTTOM FIXED NAV
+   ========================================================= */
+
+.bottom-fixed-nav {
+  position: fixed;
+
+  left: 50%;
+
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  width: min(700px, 100%);
+
+  height: 75px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-top: 1px solid #dddddd;
+
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  z-index: 999;
+}
+
+.nav-link-item {
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  font-size: 12px;
+
+  border-right: 1px solid #eeeeee;
+
+  transition: 0.25s ease;
+}
+
+.nav-link-item:last-child {
+  border-right: none;
+}
+
+.nav-link-item svg {
+  width: 25px;
+
+  height: 25px;
+
+  fill: #333333;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+  background: #f9e0ef;
+}
+
+
+/* =========================================================
+   LARGE PC
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+  .hero-wrapper {
+    height: 650px;
+  }
+
+  .about-block {
+    width: 1000px;
+  }
+
+  .plan-card {
+    width: 310px;
+    min-width: 310px;
+  }
+
+  .plan-card-img {
+    height: 275px;
+  }
+}
+
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .top-header {
+    padding: 0 35px;
+  }
+
+  .hero-wrapper {
+    height: 560px;
+  }
+
+  .about-section {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .about-block {
+    width: 850px;
+
+    gap: 45px;
+  }
+
+  .about-img {
+    width: 350px;
+    height: 300px;
+  }
+
+  .map-box-img {
+    width: 650px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .top-header {
+    height: 65px;
+
+    padding: 0 20px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .lang-dropdown-btn {
+    padding: 8px 14px;
+
+    font-size: 11px;
+  }
+
+  .hero-wrapper {
+    height: 430px;
+  }
+
+  .curved-overlay {
+    height: 180px;
+
+    bottom: -110px;
+  }
+
+  .floating-reserve-btn {
+    width: 45px;
+
+    min-height: 120px;
+
+    font-size: 11px;
+
+    padding: 15px 9px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .about-section {
+    padding: 75px 25px 90px;
+  }
+
+  .about-section .section-title {
+    margin-bottom: 50px;
+  }
+
+  .about-block,
+  .about-block:nth-of-type(2) {
+    width: 100%;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+    margin-bottom: 65px;
+
+    text-align: center;
+  }
+
+  .about-img {
+    width: 80%;
+
+    height: auto;
+
+    max-height: 320px;
+  }
+
+  .about-heading {
+    font-size: 18px;
+  }
+
+  .about-desc {
+    font-size: 12px;
+
+    margin: auto;
+  }
+
+  .plans-wrapper {
+    padding: 60px 20px 90px;
+  }
+
+  .plan-card {
+    width: 250px;
+
+    min-width: 250px;
+
+    height: 390px;
+  }
+
+  .plan-card-img {
+    height: 235px;
+  }
+
+  .calendar-card {
+    width: 600px;
+  }
+
+  .map-box-img {
+    height: 300px;
+  }
+
+  .station-card {
+    padding-left: 25px;
+
+    padding-right: 25px;
+  }
+
+  .banner-content {
+    flex-direction: column;
+
+    gap: 30px;
+  }
+
+  .business-hours {
+    text-align: left;
+  }
+
+  .reserve-link {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  body {
+    background: #ffffff;
+  }
+
+  .page-container {
+    width: 100%;
+  }
+
+  .top-header {
+    height: 52px;
+
+    padding: 0 10px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .lang-dropdown-btn {
+    padding: 6px 10px;
+
+    font-size: 9px;
+  }
+
+  .hero-wrapper {
+    height: 250px;
+  }
+
+  .curved-overlay {
+    height: 105px;
+
+    bottom: -65px;
+  }
+
+  .floating-reserve-btn {
+    width: 38px;
+
+    min-height: 105px;
+
+    font-size: 9px;
+
+    padding: 12px 7px;
+  }
+
+  .section-title {
+    font-size: 17px;
+
+    letter-spacing: 1px;
+  }
+
+
+  /* ABOUT */
+
+  .about-section {
+    padding: 55px 15px 65px;
+  }
+
+  .about-section .section-title {
+    margin-bottom: 35px;
+  }
+
+  .about-img {
+    width: 75%;
+  }
+
+  .about-heading {
+    font-size: 14px;
+  }
+
+  .about-desc {
+    font-size: 9px;
+
+    line-height: 1.7;
+  }
+
+
+  /* PLANS */
+
+  .plans-wrapper {
+    padding: 45px 10px 65px;
+  }
+
+  .plans-wrapper .section-title {
+    margin-bottom: 30px;
+  }
+
+  .plans-horizontal-row {
+    gap: 22px;
+  }
+
+  .plan-card {
+    width: 220px;
+
+    min-width: 220px;
+
+    height: 350px;
+  }
+
+  .plan-card-img {
+    height: 205px;
+  }
+
+  .plan-card-title {
+    font-size: 13px;
+  }
+
+  .plan-card-price {
+    font-size: 16px;
+  }
+
+  .plan-card-desc {
+    font-size: 9px;
+  }
+
+  .plan-btn-detail {
+    font-size: 9px;
+
+    padding: 5px 15px;
+  }
+
+  .scroll-arrow {
+    font-size: 20px;
+  }
+
+
+  /* RESERVE */
+
+  .center-reserve-area {
+    padding-bottom: 70px;
+  }
+
+  .center-reserve-btn {
+    font-size: 12px;
+
+    padding: 10px 22px;
+  }
+
+
+  /* CALENDAR */
+
+  .calendar-section {
+    padding: 55px 10px 75px;
+  }
+
+  .calendar-section .section-title {
+    font-size: 20px;
+  }
+
+  .calendar-subtext {
+    font-size: 9px;
+  }
+
+  .calendar-card {
+    width: 100%;
+
+    padding: 15px 10px 22px;
+
+    border-radius: 18px;
+  }
+
+  .calendar-header {
+    padding: 13px;
+
+    border-radius: 13px;
+  }
+
+  .calendar-header::before {
+    left: 12px;
+
+    font-size: 13px;
+  }
+
+  .calendar-header::after {
+    right: 12px;
+
+    font-size: 13px;
+  }
+
+  .calendar-header h3 {
+    font-size: 17px;
+
+    letter-spacing: 2px;
+  }
+
+  .calendar-weekdays div {
+    height: 34px;
+
+    font-size: 10px;
+  }
+
+  .calendar-days {
+    gap: 4px;
+  }
+
+  .calendar-days .day,
+  .calendar-days .empty {
+    min-height: 43px;
+
+    padding: 6px;
+
+    font-size: 9px;
+
+    border-radius: 7px;
+  }
+
+  .calendar-days .day.available::after,
+  .calendar-days .day.unavailable::after {
+    font-size: 8px;
+
+    right: 4px;
+
+    bottom: 3px;
+  }
+
+  .calendar-card::after {
+    font-size: 8px;
+
+    margin-top: 17px;
+  }
+
+
+  /* ACCESS */
+
+  .access-section {
+    padding: 55px 10px 75px;
+  }
+
+  .access-section .section-title {
+    margin-bottom: 30px;
+  }
+
+  .map-box-img {
+    width: 95%;
+
+    height: 210px;
+  }
+
+  .address-details {
+    font-size: 13px;
+  }
+
+  .station-card {
+    width: 95%;
+
+    min-height: 330px;
+
+    padding: 60px 15px 25px;
+
+    border-radius: 25px;
+  }
+
+  .station-avatar {
+    width: 90px;
+
+    height: 90px;
+
+    top: -45px;
+  }
+
+  .station-info {
+    font-size: 12px;
+
+    line-height: 1.9;
+  }
+
+  .station-info strong {
+    font-size: 14px;
+  }
+
+  .parking-note {
+    font-size: 8px;
+  }
+
+
+  /* FOOTER */
+
+  .info-banner {
+    padding: 45px 15px 80px;
+  }
+
+  .banner-title {
+    font-size: 18px;
+  }
+
+  .banner-sub {
+    font-size: 27px;
+  }
+
+  .banner-content {
+    margin-top: 30px;
+
+    gap: 15px;
+  }
+
+  .banner-left,
+  .banner-right {
+    font-size: 9px;
+  }
+
+  .reserve-btn {
+    font-size: 8px;
+
+    padding: 6px 12px;
+  }
+
+
+  /* BOTTOM NAV */
+
+  .bottom-fixed-nav {
+    height: 58px;
+  }
+
+  .nav-link-item {
+    font-size: 8px;
+  }
+
+  .nav-link-item svg {
+    width: 18px;
+
+    height: 18px;
+  }
+}
+/* =========================================================
+   PLANS PAGE — ADD THIS BELOW HOME CSS
+   ========================================================= */
+
+/* ---------- PLANS PAGE BASE ---------- */
+
+.plans-main-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 15px 80px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.slider-section-header {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f7f7f7;
+    box-sizing: border-box;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.slider-title-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: #222;
+}
+
+.nav-arrow {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #ffb3c5;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.nav-arrow:hover {
+    background: #ff9fb6;
+    transform: scale(1.05);
+}
+
+
+/* ---------- HORIZONTAL SCROLL ---------- */
+
+.slider-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 25px;
+    scroll-behavior: smooth;
+    cursor: grab;
+
+    scrollbar-width: thin;
+    scrollbar-color: #f5aabd #eeeeee;
+}
+
+.slider-container:active {
+    cursor: grabbing;
+}
+
+.slider-container::-webkit-scrollbar {
+    height: 9px;
+}
+
+.slider-container::-webkit-scrollbar-track {
+    background: #eeeeee;
+    border-radius: 20px;
+}
+
+.slider-container::-webkit-scrollbar-thumb {
+    background: #f5aabd;
+    border-radius: 20px;
+}
+
+.plans-horizontal-row {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    width: max-content;
+}
+
+
+/* =========================================================
+   ALL PLAN CARDS SAME HEIGHT
+   ========================================================= */
+
+.plan-card {
+    position: relative;
+
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+
+    height: 1420px;
+    min-height: 1420px;
+    max-height: 1420px;
+
+    flex: 0 0 280px;
+
+    background: #ffffff;
+    border: 1px solid #ffb3c5;
+    border-radius: 4px;
+
+    box-sizing: border-box;
+
+    padding: 0 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ---------- PLAN TITLE ---------- */
+
+.plan-title {
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+    font-weight: 600;
+    color: #111;
+
+    text-align: center;
+}
+
+
+/* ---------- IMAGE ---------- */
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+
+    overflow: visible;
+}
+
+.plan-image {
+    width: 100%;
+    height: 220px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* ---------- VERTICAL RESERVATION BUTTON ---------- */
+
+.vertical-yoyaku-tag {
+    position: absolute;
+
+    top: 15px;
+    right: -1px;
+
+    width: 31px;
+    min-height: 165px;
+
+    background: #ffe2ef;
+    color: #111;
+
+    text-decoration: none;
+
+    border-radius: 17px 0 0 17px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 8px 4px;
+
+    box-sizing: border-box;
+
+    z-index: 10;
+}
+
+.vertical-yoyaku-tag i {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.vertical-yoyaku-tag span {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+
+/* ---------- PRICE ---------- */
+
+.price-container {
+    width: 100%;
+
+    padding-top: 17px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.price-amount {
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #111;
+}
+
+.tax-label {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+
+/* ---------- PINK LINE ---------- */
+
+.pink-divider {
+    width: 94%;
+    height: 2px;
+
+    background: #ffd0df;
+
+    margin: 15px auto 13px;
+
+    flex-shrink: 0;
+}
+
+
+/* ---------- SECTION TITLES ---------- */
+
+.block-title {
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0 0 12px;
+    color: #222;
+}
+
+.block-desc {
+    font-size: 13px;
+    line-height: 1.65;
+
+    color: #222;
+
+    margin: 0 3px 14px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+
+/* ---------- RESERVATION BUTTON ---------- */
+
+.center-btn-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 7px 0 18px;
+}
+
+.pink-pill-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 150px;
+    height: 37px;
+
+    padding: 0 20px;
+
+    border-radius: 30px;
+
+    background: #ffe0ed;
+    color: #333;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    border: 1px solid #ffc5da;
+
+    box-sizing: border-box;
+
+    transition: 0.2s;
+}
+
+.pink-pill-btn:hover {
+    background: #ffc9dc;
+}
+
+
+/* =========================================================
+   INCLUDED ITEMS / ICONS
+   ========================================================= */
+
+.icons-flex-row {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 92px;
+
+    margin: 0 0 12px;
+}
+
+.icon-item {
+    width: 65px;
+    min-width: 65px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+}
+
+.pink-circle-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    min-height: 62px;
+
+    border-radius: 50%;
+
+    background: #ffe0ed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #555;
+
+    margin-bottom: 7px;
+}
+
+.pink-circle-icon i {
+    font-size: 25px;
+}
+
+.icon-item small,
+.icon-item span {
+    display: block;
+
+    font-size: 9px;
+    line-height: 1.3;
+
+    color: #333;
+}
+
+
+/* ---------- INFORMATION BLOCKS ---------- */
+
+.info-section {
+    width: 100%;
+
+    border-top: 1px solid #ffd5e2;
+
+    padding-top: 14px;
+    margin-top: 5px;
+}
+
+.info-section h4,
+.info-section h3 {
+    text-align: center;
+
+    font-size: 15px;
+
+    margin: 0 0 10px;
+}
+
+.info-section p {
+    font-size: 12px;
+    line-height: 1.55;
+
+    margin: 0 2px 13px;
+
+    color: #333;
+}
+
+
+/* =========================================================
+   OPTIONS
+   ========================================================= */
+
+.options-section {
+    width: 100%;
+
+    border-top: 1px solid #ffd5e2;
+
+    margin-top: 12px;
+    padding-top: 16px;
+
+    flex: 1;
+}
+
+.options-main-title {
+    text-align: center;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    margin: 0 0 18px;
+}
+
+
+/* ---------- OPTION ITEM ---------- */
+
+.option-item {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    box-sizing: border-box;
+}
+
+.option-item .pink-circle-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+
+    margin: 0;
+}
+
+.option-item .pink-circle-icon i {
+    font-size: 21px;
+}
+
+.option-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.option-name {
+    margin: 1px 0 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #222;
+}
+
+.option-desc {
+    margin: 0 0 4px;
+
+    font-size: 10px;
+    line-height: 1.45;
+
+    color: #333;
+}
+
+.option-price {
+    text-align: right;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #222;
+
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   PLAN 4 / PLAN 5 WITH FEWER ITEMS
+   Keep content balanced
+   ========================================================= */
+
+#plan1,
+#plan2,
+#plan3,
+#plan4,
+#plan5,
+#plan6 {
+    height: 1420px;
+    min-height: 1420px;
+    max-height: 1420px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    width: 100%;
+
+    background: #ffe0ed;
+
+    padding: 30px 40px 45px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.footer-heading-top {
+    font-size: 22px;
+    line-height: 1.2;
+
+    margin-bottom: 2px;
+}
+
+.footer-main-title {
+    font-size: 36px;
+    line-height: 1.1;
+
+    font-weight: 300;
+
+    margin-bottom: 0;
+}
+
+.footer-sub-kana {
+    font-size: 17px;
+
+    margin-bottom: 25px;
+}
+
+.footer-content-grid {
+    width: 560px;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 60px;
+
+    text-align: left;
+}
+
+.footer-left-col,
+.footer-right-col {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.footer-left-col a {
+    color: #222;
+    text-decoration: underline;
+}
+
+.footer-left-col p {
+    margin-top: 22px;
+}
+
+.footer-right-col {
+    text-align: center;
+}
+
+.footer-right-col p {
+    margin: 0 0 15px;
+}
+
+.footer-yoyaku-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 7px 25px;
+
+    color: #222;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+   ========================================================= */
+
+.bottom-nav-bar {
+    position: fixed;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 62px;
+
+    background: #fff;
+
+    border-top: 1px solid #ddd;
+
+    display: flex;
+
+    z-index: 9999;
+}
+
+.nav-tab {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    color: #333;
+
+    text-decoration: none;
+
+    border-right: 1px solid #ddd;
+
+    font-size: 12px;
+}
+
+.nav-tab:last-child {
+    border-right: none;
+}
+
+.nav-tab i {
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   DESKTOP / PC
+   ========================================================= */
+
+@media (min-width: 769px) {
+
+    .site-header {
+        height: 68px;
+        padding: 0 28px;
+    }
+
+    .site-logo {
+        font-size: 28px;
+    }
+
+    .plans-main-container {
+        max-width: 1400px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .plans-horizontal-row {
+        gap: 20px;
+    }
+
+    .plan-card {
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px;
+
+        height: 1420px;
+        min-height: 1420px;
+        max-height: 1420px;
+    }
+
+    .card-img-wrapper,
+    .plan-image {
+        height: 220px;
+    }
+
+    .bottom-nav-bar {
+        height: 60px;
+    }
+}
+
+
+/* =========================================================
+   SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .plans-main-container {
+        padding: 15px 8px 75px;
+    }
+
+    .slider-section-header {
+        height: 60px;
+    }
+
+    .slider-title-text {
+        font-size: 15px;
+    }
+
+    .nav-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .plans-horizontal-row {
+        gap: 12px;
+    }
+
+    .plan-card {
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px;
+
+        height: 1420px;
+        min-height: 1420px;
+        max-height: 1420px;
+    }
+
+    .site-footer {
+        padding-bottom: 75px;
+    }
+
+    .footer-content-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .plan-card {
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px;
+    }
+
+    .footer-heading-top {
+        font-size: 21px;
+    }
+
+    .footer-main-title {
+        font-size: 32px;
+    }
+}
+/* =========================
+   PLANS HEADER FIX
+========================= */
+
+.top-header,
+.site-header {
+    width: 100%;
+    height: 68px;
+
+    background: #f9d9ee;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    box-sizing: border-box;
+}
+
+
+/* SaKuRa */
+
+.brand-name,
+.site-logo {
+    font-family: "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #111;
+    border: none;
+    background: transparent;
+}
+
+
+/* Language area */
+
+.lang-switch-top {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Language button */
+
+.lang-dropdown-btn,
+.lang-btn-top {
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: none !important;
+    outline: none;
+
+    background: #fff !important;
+
+    color: #333;
+
+    height: 34px;
+    min-width: 120px;
+
+    padding: 0 16px;
+
+    border-radius: 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    box-shadow: none;
+}
+
+
+/* Globe */
+
+
+/* Plan boxes — same height + inner scroll */
+
+.plans-horizontal-row .plan-card {
+  width: 280px;
+  min-width: 280px;
+  height: 700px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.plans-horizontal-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+.plans-horizontal-row .plan-card::-webkit-scrollbar {
+  width: 5px;
+}
+
+.plans-horizontal-row .plan-card::-webkit-scrollbar-thumb {
+  background: #f3b6ce;
+  border-radius: 10px;
+}
+
+/* Hover */
+
+.lang-dropdown-btn:hover,
+.lang-btn-top:hover {
+    background: #fff !important;
+}
+
+
+/* =========================
+   PC
+========================= */
+
+@media (min-width: 769px) {
+
+    .top-header,
+    .site-header {
+        height: 68px;
+        padding: 0 28px;
+    }
+
+    .brand-name,
+    .site-logo {
+        font-size: 28px;
+    }
+
+    .lang-dropdown-btn,
+    .lang-btn-top {
+        height: 34px;
+        min-width: 120px;
+        font-size: 13px;
+    }
+}
+/* ===== RESERVATION PAGE ===== */
+
+.phone-container{
+  max-width:500px;
+  margin:auto;
+  background:#fff;
+  min-height:100vh;
+}
+
+.header{
+  height:62px;
+  padding:0 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  color:#222;
+}
+
+.lang-btn{
+  border:1px solid #ddd;
+  border-radius:25px;
+  padding:7px 14px;
+  color:#555;
+}
+
+.hero-section{
+  background:#fce3eb;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.title-box h2{
+  font-size:20px;
+  margin:0;
+}
+
+.back-nav-area{
+  padding:10px 25px;
+}
+
+.back-btn{
+  background:white;
+  border:4px solid #bd3838;
+  border-radius:6px;
+  padding:8px 14px;
+  color:#555;
+}
+
+.slider-viewport{
+  width:100%;
+  overflow:hidden;
+}
+
+.view-slider{
+  display:flex;
+  width:200%;
+  transition:.5s;
+}
+
+.panel{
+  width:50%;
+  flex-shrink:0;
+  padding:0 17px;
+  box-sizing:border-box;
+}
+
+.calendar-container,
+.timetable-container{
+  border:1px solid #e5e5e5;
+  border-radius:8px;
+  padding:10px;
+  background:#fff;
+}
+
+.month-label{
+  text-align:center;
+  color:#e6537b;
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.calendar-table,
+.timetable{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+}
+
+.calendar-table th,
+.calendar-table td,
+.timetable th,
+.timetable td{
+  padding:8px 3px;
+  font-size:14px;
+}
+
+.calendar-table td{
+  height:34px;
+}
+
+.status-marker{
+  display:block;
+  font-size:13px;
+  margin-top:3px;
+}
+
+.status-circle{color:#008c68;}
+.status-triangle{color:#ff7517;}
+.status-cross{color:#e85d68;}
+
+.arrow-indicator{
+  text-align:center;
+  color:#aaa;
+  padding:10px;
+}
+
+.info-banner{
+  margin-top:10px;
+  background:#fce3eb;
+  padding:18px;
+  text-align:center;
+}
+
+.banner-title{
+  font-size:18px;
+}
+
+.banner-sub{
+  margin-top:5px;
+  font-size:15px;
+}
+
+.footer-nav{
+  display:none;
+}
+.sakura-fall-zone{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  overflow:hidden;
+}
+
+.falling-sakura-art{
+  position:absolute;
+  top:-40px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+.phone-container{
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+}
+
+
+.calendar-table td.disabled{
+  color:#bbb !important;
+  background:#f7f7f7;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+.calendar-table td{
+  cursor:pointer;
+  transition:.25s;
+}
+
+.calendar-table td:not(.disabled):hover{
+  background:#fff0f5 !important;
+  color:#d85b7c !important;
+  border-radius:10px;
+  transform:scale(1.05);
+}
+.page-container{
+  max-width:1200px;
+  margin:auto;
+  background:#fff;
+}
+
+.form-scroll-container{
+  max-width:700px;
+  margin:auto;
+}
+
+.bottom-fixed-nav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:390px;
+  max-width:100%;
+  background:#fff;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  padding:8px 0;
+  z-index:1000;
+}
+
+.nav-link-item{
+  color:#555;
+  text-decoration:none;
+  text-align:center;
+  font-size:11px;
+}
+.plans-wrapper .plan-card{
+  height:344px !important;
+}
+.home-plan-card {
+  height: 344px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-plan-card .plan-btn-detail {
+  margin-top: auto;
+}
+.home-card {
+  height: 344px !important;
+}
+
+.home-card-img {
+  height: 180px;
+}
+
+.home-btn-detail {
+  margin-top: auto;
+  display: inline-block;
+}
+/* HOME PLANS - SAME HEIGHT */
+.plans-horizontal-row {
+  align-items: stretch;
+}
+
+.home-card {
+  width: 300px !important;
+  min-width: 300px !important;
+  height: 450px !important;
+  min-height: 450px !important;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.home-card-img {
+  width: 100% !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  object-fit: cover;
+  display: block;
+}
+
+.home-card-title {
+  margin-top: 14px;
+}
+
+.home-card-price {
+  margin-top: 5px;
+}
+
+.home-card-desc {
+  margin-top: 8px;
+  min-height: 55px;
+}
+
+.home-btn-detail {
+  margin-top: auto !important;
+  margin-bottom: 0;
+}
+/* =========================================================
+   HOME PAGE - OVERALL SPACING FIX
+   ========================================================= */
+
+/* ---------- PC / DESKTOP ---------- */
+
+@media (min-width: 769px) {
+
+  /* ABOUT */
+  .about-section {
+    padding-top: 55px;
+    padding-bottom: 45px;
+  }
+
+  .about-section .section-title {
+    margin-bottom: 45px;
+  }
+
+  .about-block {
+    margin-bottom: 55px;
+  }
+
+  .about-block:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* PLANS */
+  .plans-wrapper {
+    padding-top: 55px;
+    padding-bottom: 35px;
+  }
+
+  .plans-wrapper .section-title {
+    margin-bottom: 35px;
+  }
+
+  .plans-scroll-container {
+    padding-bottom: 20px;
+  }
+
+  .scroll-arrow {
+    margin-top: 15px;
+  }
+
+
+  /* PLANS → YOYAKU */
+  .center-reserve-area {
+    padding-top: 5px;
+    padding-bottom: 35px;
+  }
+
+
+  /* YOYAKU → CALENDAR */
+  .calendar-section {
+    padding-top: 25px;
+    padding-bottom: 70px;
+  }
+
+  .calendar-section .section-title {
+    margin-bottom: 8px;
+  }
+
+  .calendar-subtext {
+    margin-bottom: 25px;
+  }
+
+
+  /* CALENDAR → ACCESS */
+  .access-section {
+    padding-top: 55px;
+    padding-bottom: 75px;
+  }
+
+  .access-section .section-title {
+    margin-bottom: 30px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE - HOME PAGE OVERALL SPACING
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  /* ABOUT */
+  .about-section {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .about-section .section-title {
+    margin-bottom: 25px;
+  }
+
+  .about-block {
+    margin-bottom: 35px;
+  }
+
+  .about-block:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* PLANS */
+  .plans-wrapper {
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+
+  .plans-wrapper .section-title {
+    margin-bottom: 20px;
+  }
+
+  .plans-scroll-container {
+    padding-top: 5px;
+    padding-bottom: 12px;
+  }
+
+  .scroll-arrow {
+    margin-top: 8px;
+  }
+
+
+  /* PLANS → YOYAKU */
+  .center-reserve-area {
+    padding-top: 0;
+    padding-bottom: 25px;
+  }
+
+  .center-reserve-btn {
+    padding: 9px 20px;
+    font-size: 11px;
+  }
+
+
+  /* YOYAKU → CALENDAR */
+  .calendar-section {
+    padding-top: 20px;
+    padding-bottom: 45px;
+  }
+
+  .calendar-section .section-title {
+    margin-bottom: 5px;
+  }
+
+  .calendar-subtext {
+    margin-bottom: 15px;
+  }
+
+
+  /* CALENDAR → ACCESS */
+  .access-section {
+    padding-top: 35px;
+    padding-bottom: 50px;
+  }
+
+  .access-section .section-title {
+    margin-bottom: 20px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .about-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .about-section .section-title {
+    margin-bottom: 20px;
+  }
+
+  .about-block {
+    margin-bottom: 28px;
+  }
+
+  .plans-wrapper {
+    padding-top: 25px;
+    padding-bottom: 12px;
+  }
+
+  .plans-wrapper .section-title {
+    margin-bottom: 15px;
+  }
+
+  .plans-scroll-container {
+    padding-top: 3px;
+    padding-bottom: 8px;
+  }
+
+  .scroll-arrow {
+    margin-top: 5px;
+  }
+
+  .center-reserve-area {
+    padding-top: 0;
+    padding-bottom: 18px;
+  }
+
+  .calendar-section {
+    padding-top: 15px;
+    padding-bottom: 40px;
+  }
+
+  .calendar-section .section-title {
+    margin-bottom: 4px;
+  }
+
+  .calendar-subtext {
+    margin-bottom: 12px;
+  }
+
+  .access-section {
+    padding-top: 30px;
+    padding-bottom: 45px;
+  }
+}
+/* =========================================================
+   FINAL HOME PAGE PLANS FIX
+   Only affects .home-card plans on first.html.
+   Existing Plans page CSS is intentionally left unchanged.
+   ========================================================= */
+
+.plans-wrapper .plans-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  padding: 10px 10px 25px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  cursor: grab;
+}
+
+.plans-wrapper .plans-scroll-container:active {
+  cursor: grabbing;
+}
+
+.plans-wrapper .plans-horizontal-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  gap: 20px;
+  width: max-content;
+  padding: 0 5px;
+}
+
+.plans-wrapper .home-card {
+  width: 300px !important;
+  min-width: 300px !important;
+  max-width: 300px !important;
+  height: 480px !important;
+  min-height: 480px !important;
+  max-height: 480px !important;
+  flex: 0 0 300px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.plans-wrapper .home-card-img {
+  width: 100% !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
+  display: block !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .plans-wrapper .plans-scroll-container {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .plans-wrapper .plans-horizontal-row {
+    gap: 20px;
+  }
+
+  .plans-wrapper .home-card {
+    width: 300px !important;
+    min-width: 300px !important;
+    max-width: 300px !important;
+    flex-basis: 300px !important;
+    height: 480px !important;
+  }
+
+  .plans-wrapper .home-card-img {
+    width: 100% !important;
+    height: 180px !important;
+    min-height: 180px !important;
+    max-height: 180px !important;
+    object-fit: contain !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .plans-wrapper .home-card {
+    width: 300px !important;
+    min-width: 300px !important;
+    max-width: 300px !important;
+    flex-basis: 300px !important;
+    height: 480px !important;
+  }
+
+  .plans-wrapper .home-card-img {
+    height: 180px !important;
+    min-height: 180px !important;
+    max-height: 180px !important;
+    object-fit: contain !important;
+  }
+}

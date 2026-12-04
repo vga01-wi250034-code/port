@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SaKuRa - 予約入力フォーム</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+<style>
+.lang-dropdown-btn{
+    background:#fff;
+    border:0;
+    border-radius:24px;
+    padding:10px 22px;
+    min-width:120px;
+    cursor:pointer;
+    font-size:13px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.lang-menu{
+    position:absolute;
+    top:52px;
+    right:0;
+    width:180px;
+    background:#fff;
+    border-radius:18px;
+    padding:10px 0;
+    box-shadow:0 8px 24px rgba(0,0,0,.15);
+    display:none;
+    z-index:9999;
+}
+.lang-menu.show{display:block;}
+.lang-menu button{
+    display:block;
+    width:100%;
+    padding:15px 20px;
+    border:0;
+    background:transparent;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.lang-menu button:hover{background:#faf4f8;}
+.top-header{position:relative;}
+html[lang="ur"] .form-scroll-container,
+html[lang="ur"] .info-banner{
+    direction:rtl;
+}
+
+.nav-svg{
+    width:20px;
+    height:20px;
+    display:block;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.top-globe{
+    width:17px;
+    height:17px;
+}
+.bottom-fixed-nav .nav-link-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+}
+
+/* ===== UNIVERSAL MENU ===== */
+.site-menu-panel{
+    position:fixed;
+    left:50%;
+    bottom:72px;
+    transform:translateX(-50%) translateY(12px);
+    width:min(280px, calc(100vw - 32px));
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.18);
+    padding:12px;
+    z-index:10000;
+    display:none;
+}
+.site-menu-panel.show{
+    display:block;
+}
+.site-menu-panel a,
+.site-menu-panel button{
+    display:block;
+    width:100%;
+    padding:12px 14px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#222;
+    text-decoration:none;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.site-menu-panel a:hover,
+.site-menu-panel button:hover{
+    background:#fff0f8;
+}
+.site-menu-title{
+    font-weight:700;
+    padding:8px 14px 10px;
+    color:#d15b7c;
+    font-size:14px;
+}
+.menu-language-options{
+    display:flex;
+    gap:6px;
+    padding:4px 8px 6px;
+}
+.menu-language-options button{
+    flex:1;
+    padding:9px 5px;
+    text-align:center;
+    font-size:11px;
+}
+
+
+/* UNIVERSAL MENU PANEL */
+.site-menu-panel{
+    position:fixed;
+    left:50%;
+    bottom:72px;
+    transform:translateX(-50%);
+    width:min(280px, calc(100% - 32px));
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.18);
+    padding:12px;
+    z-index:10000;
+    display:none;
+}
+.site-menu-panel.show{display:block;}
+.site-menu-panel a,
+.site-menu-panel button{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#222;
+    text-decoration:none;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.site-menu-panel a:hover,
+.site-menu-panel button:hover{background:#fff0f8;}
+.site-menu-title{
+    font-weight:700;
+    padding:8px 14px 10px;
+    color:#d15b7c;
+    font-size:14px;
+}
+.menu-language-options{
+    display:flex;
+    gap:6px;
+    padding:4px 8px 6px;
+}
+.menu-language-options button{
+    flex:1;
+    padding:9px 5px;
+    text-align:center;
+    font-size:11px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="page-container">
+
+    <!-- Sakura Falling Area -->
+    <div class="sakura-fall-zone" id="sakuraZone"></div>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+        <div class="brand-name">
+            SaKuRa
+        </div>
+
+        <button class="lang-dropdown-btn" id="lang-top-btn" onclick="toggleLangMenu()">
+            <svg class="nav-svg top-globe" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.6-3.8 9S9.5 18.4 12 21"></path>
+            </svg>
+            Language
+        </button>
+        <div class="lang-menu" id="lang-menu">
+            <button onclick="selectLang('ja')">日本語 (JP)</button>
+            <button onclick="selectLang('en')">English (EN)</button>
+            <button onclick="selectLang('ur')">Roman Urdu (UR)</button>
+        </div>
+
+    </header>
+
+
+    <!-- ================= TITLE ================= -->
+
+    <div class="hero-section"
+         style="text-align: center; padding: 20px 0 10px;">
+
+        <div class="title-box">
+
+            <h2 class="section-title" id="t-form-title">
+                予約フォーム
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= BACK BUTTON ================= -->
+
+    <div class="back-nav-area"
+         style="padding: 0 20px; margin-bottom: 15px;">
+
+        <a href="first.html"
+           style="text-decoration: none;">
+
+            <button class="plan-btn-detail"
+                    style="padding: 6px 15px;
+                           font-size: 11px;
+                           cursor: pointer;">
+
+                <i class="bi bi-arrow-left"></i>
+                <span id="t-back">戻る (Home)</span>
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- ================= RESERVATION FORM ================= -->
+
+    <div class="form-scroll-container"
+         style="padding: 0 20px;">
+
+        <p class="form-instruction"
+           style="font-size: 11px;
+                  color: #d9534f;
+                  margin-bottom: 15px;
+                  font-weight: bold;">
+
+            <span id="t-required">※下記必須項目のご入力をお願いします</span>
+
+        </p>
+
+
+        <form id="reservationForm"
+              onsubmit="submitReservation(event);">
+
+
+            <!-- NAME -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-name">お名前</span>
+                    <span id="t-last">氏</span>
+
+                </label>
+
+                <input type="text"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-first">名</span>
+
+                </label>
+
+                <input type="text"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- FURIGANA -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-furigana">お名前（フリガナ）</span>
+                    <span id="t-sei">セイ（カタカナ）</span>
+
+                </label>
+
+                <input type="text"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-mei">メイ（カタカナ）</span>
+
+                </label>
+
+                <input type="text"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-email">メールアドレス</span>
+
+                </label>
+
+                <input type="email"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-email-confirm">メールアドレス(確認用)</span>
+
+                </label>
+
+                <input type="email"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-phone">当日のご連絡先</span>
+
+                </label>
+
+                <input type="tel"
+                       required
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- PLAN PEOPLE -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-plan-people">プラン人数</span>
+
+                </label>
+
+                <input type="text"
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- VISIT NUMBER -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-visit">来店番号</span>
+
+                </label>
+
+                <input type="text"
+                       style="width: 100%;
+                              padding: 8px;
+                              border: 1px solid #ccc;
+                              border-radius: 4px;">
+
+            </div>
+
+
+            <!-- ================= GENDER ================= -->
+
+            <div class="checkbox-section"
+                 style="margin-bottom: 15px;">
+
+                <label class="section-label"
+                       style="font-size: 11px;
+                              font-weight: bold;
+                              display: block;
+                              margin-bottom: 6px;">
+
+                    <span id="t-gender">性別</span>
+
+                </label>
+
+
+                <div class="checkbox-row"
+                     style="display: flex;
+                            gap: 15px;
+                            font-size: 11px;">
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-female">女性</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-male">男性</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-gender-other">その他</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= OPTIONS ================= -->
+
+            <div class="checkbox-section"
+                 style="margin-bottom: 15px;">
+
+                <label class="section-label"
+                       style="font-size: 11px;
+                              font-weight: bold;
+                              display: block;
+                              margin-bottom: 6px;">
+
+                    <span id="t-options-check">オプションにチェックしてください。</span>
+
+                </label>
+
+
+                <div class="checkbox-col"
+                     style="display: flex;
+                            flex-direction: column;
+                            gap: 6px;
+                            font-size: 11px;">
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span data-i18n="hairSet">ヘアセット</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span data-i18n="makeup">メイクアップ</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- OTHER OPTIONS -->
+
+            <div class="checkbox-section"
+                 style="margin-bottom: 15px;">
+
+                <div class="checkbox-col"
+                     style="display: flex;
+                            flex-direction: column;
+                            gap: 6px;
+                            font-size: 11px;">
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-hair-accessory">髪飾り付きなし。</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-inner-collar">着物内襟</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= TRANSPORT ================= -->
+
+            <div class="checkbox-section"
+                 style="margin-bottom: 15px;">
+
+                <label class="section-label"
+                       style="font-size: 11px;
+                              font-weight: bold;
+                              display: block;
+                              margin-bottom: 6px;">
+
+                    <span id="t-transport">気象や交通によるの想定</span>
+
+                </label>
+
+
+                <div class="checkbox-row"
+                     style="display: flex;
+                            gap: 15px;
+                            font-size: 11px;">
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-car">車</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-train">鉄</span>
+
+                    </label>
+
+
+                    <label class="custom-check">
+
+                        <input type="checkbox">
+
+                        <span id="t-transport-other">その他</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= TEXTAREA 1 ================= -->
+
+            <div class="input-group"
+                 style="margin-bottom: 12px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-text1">いつき物屋さんの近くおあたりの方は内容をご入力ください</span>
+
+                </label>
+
+                <textarea rows="3"
+                          style="width: 100%;
+                                 padding: 8px;
+                                 border: 1px solid #ccc;
+                                 border-radius: 4px;"></textarea>
+
+            </div>
+
+
+            <!-- ================= TEXTAREA 2 ================= -->
+
+            <div class="input-group"
+                 style="margin-bottom: 20px;">
+
+                <label style="font-size: 11px;
+                              display: block;
+                              margin-bottom: 4px;">
+
+                    <span id="t-text2">旅行でご記入したい内容があれば、ご記入ください</span>
+
+                </label>
+
+                <textarea rows="4"
+                          style="width: 100%;
+                                 padding: 8px;
+                                 border: 1px solid #ccc;
+                                 border-radius: 4px;"></textarea>
+
+            </div>
+
+
+            <!-- ================= SUBMIT ================= -->
+
+            <button type="submit"
+                    class="center-reserve-btn"
+                    style="width: 100%;
+                           padding: 10px;
+                           background: #333;
+                           color: #fff;
+                           font-size: 12px;
+                           margin-bottom: 30px;">
+
+                <span id="t-submit">送信</span>
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER INFO ================= -->
+
+    <div class="info-banner">
+
+        <div class="banner-title" id="t-banner-title">
+            浴衣レンタルショップ
+        </div>
+
+
+        <div class="banner-sub">
+
+            SaKuRa
+
+            <span>さくら</span>
+
+        </div>
+
+
+        <div class="banner-content">
+
+
+            <!-- LEFT -->
+
+            <div class="banner-left">
+
+                <a href="first.html"
+                   class="nav-link">
+
+                    <span id="t-top-page">トップページ</span>
+
+                </a>
+
+
+                <p class="address">
+
+                    〒113-0033<br>
+
+                    東京都文京区本郷3-23-16<br>
+
+                    Tel.03-1234-5678<br>
+
+                    123-4567-8910
+
+                </p>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="banner-right">
+
+                <p class="business-hours" id="t-business-hours">
+
+                    (9:00〜18:00)<br>
+
+                    期間中は年中無休<br>
+
+                    6月〜9月のみ営業
+
+                </p>
+
+
+                <a href="yoyaku.html"
+                   class="reserve-link">
+
+                    <button class="reserve-btn">
+
+                        <span id="t-footer-reserve">ご予約はこちらから</span>
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= BOTTOM NAV ================= -->
+
+    <div class="bottom-fixed-nav">
+
+
+        <!-- MENU -->
+
+        <button type="button" id="site-menu-btn" class="nav-link-item" onclick="toggleSiteMenu()">
+            <i class="bi bi-list" style="font-size:18px;"></i>
+            <span id="t-menu">メニュー</span>
+        </button>
+
+
+        <!-- HOME -->
+
+        <a href="first.html"
+           class="nav-link-item">
+
+            <i class="bi bi-house"
+               style="font-size: 18px;"></i>
+
+            <span id="t-home">ホーム</span>
+
+        </a>
+
+
+        <!-- PLANS -->
+
+        <a href="plans.html"
+           class="nav-link-item">
+
+            <i class="bi bi-journal-text"
+               style="font-size: 18px;"></i>
+
+            <span id="t-plan">プラン</span>
+
+        </a>
+
+
+        <!-- YOYAKU -->
+
+        <a href="yoyaku.html"
+           class="nav-link-item">
+
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M7 3v4M17 3v4M3 10h18M8 15l2 2 5-5"></path>
+            </svg>
+
+            <span id="t-yoyaku">予約</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+    /* ================= LANGUAGE ================= */
+
+    const translations = {
+        ja: {
+            topLang: "Language",
+            formTitle: "予約フォーム",
+            back: "戻る (Home)",
+            required: "※下記必須項目のご入力をお願いします",
+            name: "お名前",
+            last: "氏",
+            first: "名",
+            furigana: "お名前（フリガナ）",
+            sei: "セイ（カタカナ）",
+            mei: "メイ（カタカナ）",
+            email: "メールアドレス",
+            emailConfirm: "メールアドレス(確認用)",
+            phone: "当日のご連絡先",
+            planPeople: "プラン人数",
+            visit: "来店番号",
+            gender: "性別",
+            female: "女性",
+            male: "男性",
+            other: "その他",
+            optionsCheck: "オプションにチェックしてください。",
+            hairSet: "ヘアセット",
+            makeup: "メイクアップ",
+            hairAccessory: "髪飾り付きなし。",
+            innerCollar: "着物内襟",
+            transport: "気象や交通によるの想定",
+            car: "車",
+            train: "鉄道",
+            text1: "着物屋さんの近く・おあたりの方は内容をご入力ください",
+            text2: "旅行でご記入したい内容があれば、ご記入ください",
+            submit: "送信",
+            bannerTitle: "浴衣レンタルショップ",
+            topPage: "トップページ",
+            businessHours: "(9:00〜18:00)<br>期間中は年中無休<br>6月〜9月のみ営業",
+            footerReserve: "ご予約はこちらから",
+            menu: "メニュー",
+            home: "ホーム",
+            plan: "プラン",
+            yoyaku: "予約",
+            dateTime: "予約日時",
+            sent: "予約内容を送信しました。"
+        },
+        en: {
+            topLang: "Language",
+            formTitle: "Reservation Form",
+            back: "Back (Home)",
+            required: "※ Please fill in all required fields below.",
+            name: "Name",
+            last: "Last Name",
+            first: "First Name",
+            furigana: "Name (Furigana)",
+            sei: "Last Name (Katakana)",
+            mei: "First Name (Katakana)",
+            email: "Email Address",
+            emailConfirm: "Email Address (Confirmation)",
+            phone: "Contact Number on the Day",
+            planPeople: "Number of People",
+            visit: "Visit Number",
+            gender: "Gender",
+            female: "Female",
+            male: "Male",
+            other: "Other",
+            optionsCheck: "Please check the options you would like.",
+            hairSet: "Hair Styling",
+            makeup: "Makeup",
+            hairAccessory: "Hair Accessories: None",
+            innerCollar: "Kimono Inner Collar",
+            transport: "Expected Transportation",
+            car: "Car",
+            train: "Train",
+            text1: "If you have any requests regarding the area around the kimono shop, please enter them here.",
+            text2: "If there is anything you would like to tell us about your trip, please enter it here.",
+            submit: "Submit",
+            bannerTitle: "Yukata Rental Shop",
+            topPage: "Home",
+            businessHours: "(9:00–18:00)<br>Open every day during the season<br>Open from June to September only",
+            footerReserve: "Book Now",
+            menu: "Menu",
+            home: "Home",
+            plan: "Plans",
+            yoyaku: "Reservation",
+            dateTime: "Reservation Date & Time",
+            sent: "Your reservation has been submitted."
+        },
+        ur: {
+            topLang: "Zaban",
+            formTitle: "Booking Form",
+            back: "Wapas (Home)",
+            required: "※ Barah-e-karam neeche di gayi tamam zaroori maloomat darj karein.",
+            name: "Naam",
+            last: "Khandani Naam",
+            first: "Pehla Naam",
+            furigana: "Naam (Furigana)",
+            sei: "Khandani Naam (Katakana)",
+            mei: "Pehla Naam (Katakana)",
+            email: "Email Address",
+            emailConfirm: "Email Address (Tasdeeq)",
+            phone: "Us din ka Rabta Number",
+            planPeople: "Afraad ki Tadaad",
+            visit: "Visit Number",
+            gender: "Jins",
+            female: "Khawateen",
+            male: "Mard",
+            other: "Doosra",
+            optionsCheck: "Barah-e-karam apni pasand ke options select karein.",
+            hairSet: "Hair Styling",
+            makeup: "Make-up",
+            hairAccessory: "Baalon ke Zevar: Nahi",
+            innerCollar: "Kimono ka Androoni Collar",
+            transport: "Mutawaqqa Safar ka Zariya",
+            car: "Car",
+            train: "Train",
+            text1: "Agar kimono shop ke aas paas ke ilaqe ke hawale se koi darkhwast ho to yahan likhein.",
+            text2: "Agar apne safar ke bare mein kuch batana chahte hain to yahan likhein.",
+            submit: "Submit Karein",
+            bannerTitle: "Yukata Rental Shop",
+            topPage: "Home",
+            businessHours: "(9:00–18:00)<br>Season ke douran rozana khula hai<br>Sirf June se September tak khula hai",
+            footerReserve: "Abhi Book Karein",
+            menu: "Menu",
+            home: "Home",
+            plan: "Plans",
+            yoyaku: "Yoyaku",
+            dateTime: "Booking ki Tareekh aur Waqt",
+            sent: "Aap ki booking bhej di gayi hai."
+        }
+    };
+
+    function toggleLangMenu() {
+        document.getElementById("lang-menu").classList.toggle("show");
+    }
+
+    function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = value;
+    }
+
+    function selectLang(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        document.documentElement.lang = lang;
+
+        setText("lang-top-btn", '<svg class="nav-svg top-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21M12 3c-2.5 2.6-3.8 5.6-3.8 9S9.5 18.4 12 21"></path></svg> ' + t.topLang);
+        setText("t-form-title", t.formTitle);
+        setText("t-back", t.back);
+        setText("t-required", t.required);
+        setText("t-name", t.name);
+        setText("t-last", t.last);
+        setText("t-first", t.first);
+        setText("t-furigana", t.furigana);
+        setText("t-sei", t.sei);
+        setText("t-mei", t.mei);
+        setText("t-email", t.email);
+        setText("t-email-confirm", t.emailConfirm);
+        setText("t-phone", t.phone);
+        setText("t-plan-people", t.planPeople);
+        setText("t-visit", t.visit);
+        setText("t-gender", t.gender);
+        setText("t-female", t.female);
+        setText("t-male", t.male);
+        setText("t-gender-other", t.other);
+        setText("t-options-check", t.optionsCheck);
+        setText("t-hair-accessory", t.hairAccessory);
+        setText("t-inner-collar", t.innerCollar);
+        setText("t-transport", t.transport);
+        setText("t-car", t.car);
+        setText("t-train", t.train);
+        setText("t-transport-other", t.other);
+        setText("t-text1", t.text1);
+        setText("t-text2", t.text2);
+        setText("t-submit", t.submit);
+        setText("t-banner-title", t.bannerTitle);
+        setText("t-top-page", t.topPage);
+        setText("t-business-hours", t.businessHours);
+        setText("t-footer-reserve", t.footerReserve);
+        setText("t-menu", t.menu);
+        setText("t-home", t.home);
+        setText("t-plan", t.plan);
+        setText("t-yoyaku", t.yoyaku);
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.dataset.i18n;
+            if (t[key]) el.textContent = t[key];
+        });
+
+        // Translate the selected date/time notice.
+        const note = document.querySelector(".selected-booking-info");
+        if (note && selectedDate && selectedTime) {
+            note.textContent = t.dateTime + ": " + selectedDate + " / " + selectedTime;
+        }
+
+        document.getElementById("lang-menu").classList.remove("show");
+    }
+
+    document.addEventListener("click", (e) => {
+        const menu = document.getElementById("lang-menu");
+        const btn = document.getElementById("lang-top-btn");
+        if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+            menu.classList.remove("show");
+        }
+    });
+
+
+    /* =================
+       GET DATE & TIME
+    ================= */
+
+    const params = new URLSearchParams(window.location.search);
+    const selectedDate = params.get('date');
+    const selectedTime = params.get('time');
+
+    if (selectedDate && selectedTime) {
+        const note = document.createElement('div');
+        note.className = 'selected-booking-info';
+        note.textContent = translations.ja.dateTime + ': ' + selectedDate + ' / ' + selectedTime;
+
+        const formContainer = document.querySelector('.form-scroll-container');
+        if (formContainer) formContainer.prepend(note);
+    }
+
+
+    /* =================
+       SUBMIT FORM
+    ================= */
+
+    function submitReservation(event) {
+        event.preventDefault();
+        const currentLang = document.documentElement.lang || 'ja';
+        alert(translations[currentLang].sent);
+    }
+
+
+    /* =================
+       SAKURA ANIMATION
+    ================= */
+
+    const sakuraZone = document.getElementById('sakuraZone');
+
+    const customImages = [
+        "images/桜の花びら1 1.png",
+        "images/桜の花びら1 1.png",
+        "images/桜の花びら2 1.png",
+        "images/桜の花びら2 1.png",
+        "images/桜の花びら3 1 (1).png",
+        "images/桜の花びら3 1 (1).png",
+        "images/桜の花びら4 2 (1).png"
+    ];
+
+    function createFallingSakura() {
+        if (!sakuraZone) return;
+
+        const item = document.createElement('img');
+
+        item.src = customImages[
+            Math.floor(Math.random() * customImages.length)
+        ];
+
+        item.classList.add('falling-sakura-art');
+        item.style.left = Math.random() * 100 + '%';
+
+        const size = Math.random() * 25 + 20;
+        item.style.width = size + 'px';
+
+        const duration = Math.random() * 4 + 5;
+        item.style.animationDuration = duration + 's';
+
+        sakuraZone.appendChild(item);
+
+        setTimeout(() => {
+            item.remove();
+        }, duration * 1000);
+    }
+
+    setInterval(createFallingSakura, 350);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        selectLang("ja");
+    });
+
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("site-menu-panel");
+    const menuBtn = document.getElementById("site-menu-btn");
+    if (menu && menuBtn && !menu.contains(e.target) && !menuBtn.contains(e.target)){
+        menu.classList.remove("show");
+    }
+});
+
+
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+
+</script>
+
+</div>
+
+
+</div>
+<!-- UNIVERSAL MENU PANEL -->
+<div class="site-menu-panel" id="site-menu-panel">
+    
+    <a href="first.html">ホーム</a>
+    <a href="plans.html">プラン</a>
+    <a href="yoyaku.html">予約</a>
+    <button type="button" onclick="toggleLangMenu(); closeSiteMenu();">言語</button>
+    <div class="menu-language-options">
+        <button type="button" onclick="selectLang('ja'); closeSiteMenu();">日本語</button>
+        <button type="button" onclick="selectLang('en'); closeSiteMenu();">英語</button>
+        <button type="button" onclick="selectLang('ur'); closeSiteMenu();">ウルドゥー</button>
+    </div>
+</div>
+</body>
+</html>

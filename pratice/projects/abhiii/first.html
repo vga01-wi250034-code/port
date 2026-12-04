@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaKuRa - Home</title>
+  <link rel="stylesheet" href="style.css">
+
+<style>
+.site-menu-panel{
+    position:fixed;
+    left:50%;
+    bottom:72px;
+    transform:translateX(-50%);
+    width:min(280px,calc(100% - 32px));
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.18);
+    padding:12px;
+    z-index:10000;
+    display:none;
+}
+.site-menu-panel.show{display:block;}
+.site-menu-panel a,.site-menu-panel button{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 14px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#222;
+    text-decoration:none;
+    text-align:left;
+    font-size:13px;
+    cursor:pointer;
+}
+.site-menu-panel a:hover,.site-menu-panel button:hover{background:#fff0f8;}
+.site-menu-title{font-weight:700;padding:8px 14px 10px;color:#d15b7c;font-size:14px;}
+.menu-language-options{display:flex;gap:6px;padding:4px 8px 6px;}
+.menu-language-options button{flex:1;padding:9px 5px;text-align:center;font-size:11px;}
+</style>
+</head>
+
+<body>
+
+
+  <a href="yoyaku.html"
+     class="floating-reserve-btn"
+     id="float-btn">
+    <span>📅</span> 予約はこちらから
+  </a>
+
+
+
+  <div class="page-container">
+    <header class="top-header">
+
+      <a href="first.html" class="brand-name">
+        SaKuRa
+      </a>
+
+      <div class="lang-switch-top">
+
+        <button
+          class="lang-dropdown-btn"
+          onclick="toggleLangMenu()"
+          id="lang-top-btn">
+          🌐 Language
+        </button>
+
+        <div class="lang-menu" id="lang-menu">
+
+          <button
+            class="lang-option"
+            onclick="selectLang('ja')">
+            日本語 (JP)
+          </button>
+
+          <button
+            class="lang-option"
+            onclick="selectLang('en')">
+            English (EN)
+          </button>
+
+          <button
+            class="lang-option"
+            onclick="selectLang('ur')">
+            Roman Urdu (UR)
+          </button>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+    <div class="hero-wrapper">
+
+      <img
+        src="images/ChatGPT Image Sep 3, 2026, 10_03_06 PM.png"
+        alt="SaKuRa Kimono Top Banner"
+        class="hero-bg-img">
+
+      <div class="curved-overlay"></div>
+
+    </div>
+    <!-- ================= ABOUT ================= -->
+<section class="about-section">
+
+  <h2 class="section-title" id="t-about-head">
+    SaKuRaについて
+  </h2>
+
+  <div class="about-block">
+
+    <img
+      src="images/7J9A3352 1.png"
+      alt="Kimono Girl"
+      class="about-img">
+
+    <div>
+
+      <div
+        class="about-heading"
+        id="t-about-h1">
+        夏の思い出を、もっと特別に。
+      </div>
+
+      <p
+        class="about-desc"
+        id="t-about-p1">
+        5月から9月までの期間限定で営業する浴衣レンタル専門店です。
+        花火大会や夏祭り、街歩きなど、大切な夏のひとときを、
+        浴衣でもっと素敵な思い出に彩ります。
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="about-block">
+
+    <div>
+
+      <div
+        class="about-heading"
+        id="t-about-h2">
+        手ぶらで楽しむ、浴衣の一日。
+      </div>
+
+      <p
+        class="about-desc"
+        id="t-about-p2">
+        浴衣一式のレンタルをはじめ、着付け・ヘアセット・メイクまで
+        トータルでサポートいたします。
+        初めて浴衣を着る方も安心してご利用いただけるよう、
+        一人ひとりに寄り添ったサービスをご提供します。
+      </p>
+
+    </div>
+
+    <img
+      src="images/アバウトテキスト.png"
+      alt="Sakura Blossoms"
+      class="about-img">
+
+  </div>
+
+</section>
+
+
+<!-- ================= PLANS ================= -->
+<section class="plans-wrapper">
+
+  <h2
+    class="section-title"
+    id="t-plan-head">
+    プラン紹介
+  </h2>
+
+
+  <div class="plans-scroll-container">
+
+    <div class="plans-horizontal-row">
+
+
+      <!-- PLAN 1 -->
+      <article class="home-card">
+
+        <img
+          src="images/1.png"
+          alt="Standard"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p1-t">
+          スタンダードプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 4,500〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p1-d">
+          浴衣一式に加え着付け・ヘアセットが
+          含まれた基本的なプランです。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+      <!-- PLAN 2 -->
+      <article class="home-card">
+
+        <img
+          src="images/plan 2 image.png"
+          alt="Simple"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p2-t">
+          シンプルプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 3,500〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p2-d">
+          浴衣一式と着付けが含まれたプランです。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+      <!-- PLAN 3 -->
+      <article class="home-card">
+
+        <img
+          src="images/plan3.png"
+          alt="Premium"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p3-t">
+          プレミアムプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 5,500〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p3-d">
+          浴衣一式のレンタルに加え、
+          着付け・ヘアセット・メイクまで
+          含まれたプランです。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+      <!-- PLAN 4 -->
+      <article class="home-card">
+
+        <img
+          src="images/plan4.png"
+          alt="Pair"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p4-t">
+          ペアプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 8,500〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p4-d">
+          スタンダードプランをご友人同士や
+          カップルなどでご利用いただけます。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+      <!-- PLAN 5 -->
+      <article class="home-card">
+
+        <img
+          src="images/plan5.png"
+          alt="Group"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p5-t">
+          グループプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 25,000〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p5-d">
+          ご家族やご友人同士など、
+          6人までご利用いただけるプランです。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+      <!-- PLAN 6 -->
+      <article class="home-card">
+
+        <img
+          src="images/plan6.png"
+          alt="Dressing"
+          class="home-card-img">
+
+        <div
+          class="home-card-title"
+          id="p6-t">
+          着付けプラン
+        </div>
+
+        <div class="home-card-price">
+          ¥ 2,000〜
+        </div>
+
+        <div
+          class="home-card-desc"
+          id="p6-d">
+          お持ち込みいただいた浴衣の
+          着付けをさせていただくプランです。
+        </div>
+
+        <a
+          href="plans.html"
+          class="home-btn-detail p-btn">
+          詳細をみる
+        </a>
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+    <!-- ================= RESERVATION BUTTON ================= -->
+    <div class="center-reserve-area">
+
+      <a
+        href="yoyaku.html"
+        class="center-reserve-btn"
+        id="mid-res-btn">
+        予約はこちらから
+      </a>
+
+    </div>
+
+
+    <!-- ================= CALENDAR ================= -->
+    <section class="calendar-section" onclick="window.location.href='calender.html'" style="cursor:pointer;">
+
+      <h2
+        class="section-title"
+        id="t-cal-head">
+        予約カレンダー
+      </h2>
+
+      <p
+        class="calendar-subtext"
+        id="t-cal-sub">
+        ご希望の日付を選択して空き状況をご確認ください
+      </p>
+
+
+      <div class="calendar-card">
+
+        <div class="calendar-header">
+
+          <h3 id="t-cal-month">
+            2026年 6月
+          </h3>
+
+        </div>
+
+
+        <div
+          class="calendar-weekdays"
+          id="weekdays">
+
+          <div>日</div>
+          <div>月</div>
+          <div>火</div>
+          <div>水</div>
+          <div>木</div>
+          <div>金</div>
+          <div>土</div>
+
+        </div>
+
+
+        <div class="calendar-days">
+
+          <!-- 2026 June starts Monday -->
+
+          <div class="empty"></div>
+
+          <div class="day">1</div>
+          <div class="day">2</div>
+          <div class="day">3</div>
+          <div class="day">4</div>
+          <div class="day">5</div>
+          <div class="day">6</div>
+
+          <div class="day">7</div>
+          <div class="day">8</div>
+          <div class="day">9</div>
+          <div class="day">10</div>
+          <div class="day">11</div>
+          <div class="day">12</div>
+          <div class="day">13</div>
+
+          <div class="day">14</div>
+          <div class="day">15</div>
+          <div class="day">16</div>
+          <div class="day">17</div>
+          <div class="day">18</div>
+          <div class="day">19</div>
+          <div class="day">20</div>
+
+          <div class="day">21</div>
+          <div class="day">22</div>
+          <div class="day">23</div>
+          <div class="day">24</div>
+          <div class="day">25</div>
+          <div class="day">26</div>
+          <div class="day">27</div>
+
+          <div class="day">28</div>
+          <div class="day">29</div>
+          <div class="day">30</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ACCESS ================= -->
+    <section class="access-section">
+
+      <h2
+        class="section-title"
+        id="t-access-head">
+        アクセス
+      </h2>
+
+
+      <img
+        src="images/map (2).png"
+        alt="Tokyo Location Map"
+        class="map-box-img">
+
+
+      <div class="address-details" id="t-address-details">
+
+        〒113-0033<br>
+
+        <u>
+          東京都文京区本郷3-23-16
+        </u><br>
+
+        Tel.03-1234-5678<br>
+
+        📞 123-4567-8910
+
+      </div>
+
+
+      <div class="station-card">
+
+        <img
+          src="images/Mask group.png"
+          alt="Station Kimono Avatar"
+          class="station-avatar">
+
+
+        <div
+          class="station-info"
+          id="t-station-info">
+
+          <strong>
+            本郷三丁目駅
+          </strong><br>
+
+          5番出口より約6分<br>
+          2番出口より約9分<br><br>
+
+          <strong>
+            御茶ノ水駅
+          </strong><br>
+
+          橋口より約13分<br><br>
+
+          <strong>
+            湯島駅
+          </strong><br>
+
+          3番出口より約9分
+
+        </div>
+
+
+        <div
+          class="parking-note"
+          id="t-parking-note">
+
+          専用駐車場はございません。<br>
+          お近くのコインパーキングをご利用ください。
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <section class="info-banner">
+
+      <div class="banner-title" id="t-banner-title">
+        浴衣レンタルショップ
+      </div>
+
+
+      <div class="banner-sub">
+        SaKuRa <span>さくら</span>
+      </div>
+
+
+      <div class="banner-content">
+
+        <div class="banner-left">
+
+          <a
+            href="first.html"
+            class="nav-link"
+            id="t-top-page">
+            トップページ
+          </a>
+
+
+          <p class="address">
+
+            〒113-0033<br>
+            東京都文京区本郷3-23-16<br>
+            Tel.03-1234-5678<br>
+            123-4567-8910
+
+          </p>
+
+        </div>
+
+
+        <div class="banner-right">
+
+          <p class="business-hours" id="t-business-hours">
+
+            (9:00〜18:00)<br>
+            期間中は年中無休<br>
+            6月〜9月のみ営業
+
+          </p>
+
+
+          <a
+            href="yoyaku.html"
+            class="reserve-link">
+
+            <span class="reserve-btn" id="t-footer-reserve">
+              ご予約はこちらから
+            </span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="bottom-fixed-nav">
+
+      <!-- MENU -->
+      <button type="button" id="site-menu-btn" class="nav-link-item" onclick="toggleSiteMenu()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+        </svg>
+        <span id="n-menu">メニュー</span>
+      </button>
+
+
+      <!-- HOME -->
+      <a
+        href="first.html"
+        class="nav-link-item active">
+
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+
+        <span id="n-home">
+          ホーム
+        </span>
+
+      </a>
+
+
+      <!-- PLAN -->
+      <a
+        href="plans.html"
+        class="nav-link-item">
+
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+        </svg>
+
+        <span id="n-plan">
+          プラン
+        </span>
+
+      </a>
+
+
+      <!-- YOYAKU / RESERVATION -->
+      <a
+        href="yoyaku.html"
+        class="nav-link-item">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14
+            c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0
+            16H5V8h14v11zM7 10h5v2H7v-2zm0 4h5v2H7v-2zm7-4h3v2h-3v-2z"/>
+        </svg>
+
+        <span id="n-yoyaku">
+          予約
+        </span>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+
+    /* ================= LANGUAGE MENU ================= */
+
+    function toggleLangMenu() {
+      document
+        .getElementById("lang-menu")
+        .classList.toggle("show");
+    }
+
+
+    /* ================= TRANSLATIONS ================= */
+
+    const translations = {
+
+      ja: {
+
+        floatBtn: "📅 予約はこちらから",
+
+        aboutHead: "SaKuRaについて",
+
+        aboutH1: "夏の思い出を、もっと特別に。",
+
+        aboutP1:
+          "5月から9月までの期間限定で営業する浴衣レンタル専門店です。花火大会や夏祭り、街歩きなど、大切な夏のひとときを、浴衣でもっと素敵な思い出に彩ります。",
+
+        aboutH2: "手ぶらで楽しむ、浴衣の一日。",
+
+        aboutP2:
+          "浴衣一式のレンタルをはじめ、着付け・ヘアセット・メイクまでトータルでサポートいたします。初めて浴衣を着る方も安心してご利用いただけるよう、一人ひとりに寄り添ったサービスをご提供します。",
+
+        planHead: "プラン紹介",
+
+        p1t: "スタンダードプラン",
+        p1d: "浴衣一式に加え着付け・ヘアセットが含まれた基本的なプランです。",
+
+        p2t: "シンプルプラン",
+        p2d: "浴衣一式と着付けが含まれたプランです。",
+
+        p3t: "プレミアムプラン",
+        p3d: "浴衣一式のレンタルに加え、着付け・ヘアセット・メイクまで含まれたプランです。",
+
+        p4t: "ペアプラン",
+        p4d: "スタンダードプランをご友人同士やカップルなどお好きなペアでご利用いただけるプランです。",
+
+        p5t: "グループプラン",
+        p5d: "スタンダードプランをご家族やご友人同士など、6人までお好きなグループでご利用いただけるプランです。",
+
+        p6t: "着付けプラン",
+        p6d: "お持ち込みいただいた浴衣の着付けをさせていただくプランです。",
+
+        btnDetail: "詳細をみる",
+        btnReserveMid: "予約はこちらから",
+
+        calHead: "予約カレンダー",
+        calSub: "ご希望の日付を選択して空き状況をご確認ください",
+        calMonth: "2026年 6月",
+
+        weekdays: ["日","月","火","水","木","金","土"],
+
+        accessHead: "アクセス",
+
+        stationInfo:
+          "<strong>本郷三丁目駅</strong><br>5番出口より約6分<br>2番出口より約9分<br><br><strong>御茶ノ水駅</strong><br>橋口より約13分<br><br><strong>湯島駅</strong><br>3番出口より約9分",
+
+        parkingNote:
+          "専用駐車場はございません。<br>お近くのコインパーキングをご利用ください。",
+
+        nMenu: "メニュー",
+        nHome: "ホーム",
+        nPlan: "プラン",
+        nYoyaku: "予約",
+
+        topLang: "言語",
+        bannerTitle: "浴衣レンタルショップ",
+        topPage: "トップページ",
+        businessHours: "(9:00〜18:00)<br>期間中は年中無休<br>6月〜9月のみ営業",
+        footerReserve: "ご予約はこちらから",
+
+        addressDetails:
+          "〒113-0033<br><u>東京都文京区本郷3-23-16</u><br>Tel.03-1234-5678<br>📞 123-4567-8910"
+      },
+
+
+      en: {
+
+        floatBtn: "📅 Book Now",
+
+        aboutHead: "About SaKuRa",
+
+        aboutH1: "Make Summer Memories Special.",
+
+        aboutP1:
+          "A seasonal Yukata rental shop open May to Sept. Enjoy fireworks, festivals, and strolling in beautiful Yukatas.",
+
+        aboutH2: "Hands-free Yukata Experience.",
+
+        aboutP2:
+          "Full service including Yukata rental, dressing, hairstyling, and makeup support for everyone.",
+
+        planHead: "Our Plans",
+
+        p1t: "Standard Plan",
+        p1d: "Includes Yukata set, dressing, and hair styling.",
+
+        p2t: "Simple Plan",
+        p2d: "Includes Yukata set and dressing.",
+
+        p3t: "Premium Plan",
+        p3d: "Full package: Yukata, dressing, hair styling & makeup.",
+
+        p4t: "Pair Plan",
+        p4d: "Standard plan for 2 people (friends/couples).",
+
+        p5t: "Group Plan",
+        p5d: "Standard plan for up to 6 people.",
+
+        p6t: "Dressing Only Plan",
+        p6d: "Dressing service for your own Yukata.",
+
+        btnDetail: "Details",
+        btnReserveMid: "Book Now",
+
+        calHead: "Reservation Calendar",
+        calSub: "Select a date to check availability",
+        calMonth: "June 2026",
+
+        weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+
+        accessHead: "Access",
+
+        stationInfo:
+          "<strong>Hongo-sanchome Sta.</strong><br>Exit 5: 6 mins<br>Exit 2: 9 mins<br><br><strong>Ochanomizu Sta.</strong><br>Bridge Exit: 13 mins<br><br><strong>Yushima Sta.</strong><br>Exit 3: 9 mins",
+
+        parkingNote:
+          "No dedicated parking.<br>Please use nearby coin parking.",
+
+        nMenu: "Menu",
+        nHome: "Home",
+        nPlan: "Plan",
+        nYoyaku: "Reservation",
+
+        topLang: "Language",
+        bannerTitle: "Yukata Rental Shop",
+        topPage: "Home",
+        businessHours: "(9:00–18:00)<br>Open every day during the season<br>Open only from June to September",
+        footerReserve: "Book Now",
+
+        addressDetails:
+          "〒113-0033<br><u>3-23-16 Hongo, Bunkyo-ku, Tokyo</u><br>Tel.03-1234-5678<br>📞 123-4567-8910"
+      },
+
+
+      ur: {
+
+        floatBtn: "📅 Book Karein",
+
+        aboutHead: "SaKuRa Ke Bare Main",
+
+        aboutH1: "Garmiyon ki yaadon ko khas banayein.",
+
+        aboutP1:
+          "May se September tak khulne wali Yukata rental shop. Firework festivals aur sair-o-tafreet ke liye behtareen.",
+
+        aboutH2: "Bina kisi tayari ke aayen.",
+
+        aboutP2:
+          "Yukata rental, dressing, hair style aur makeup ki poori sahulat dastiyab hai.",
+
+        planHead: "Hamare Plans",
+
+        p1t: "Standard Plan",
+        p1d: "Yukata set, dressing aur hair styling shamil hai.",
+
+        p2t: "Simple Plan",
+        p2d: "Yukata set aur dressing shamil hai.",
+
+        p3t: "Premium Plan",
+        p3d: "Yukata, dressing, hair set aur makeup sab shamil.",
+
+        p4t: "Pair Plan",
+        p4d: "2 logon ke liye Standard plan package.",
+
+        p5t: "Group Plan",
+        p5d: "6 logon tak ke group ke liye khas plan.",
+
+        p6t: "Dressing Plan",
+        p6d: "Aap ke apne Yukata ki dressing service.",
+
+        btnDetail: "Tafseel",
+        btnReserveMid: "Book Karein",
+
+        calHead: "Booking Calendar",
+        calSub: "Tareekh chun kar booking status check karein",
+        calMonth: "June 2026",
+
+        weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+
+        accessHead: "Shop Address",
+
+        stationInfo:
+          "<strong>Hongo-sanchome Station</strong><br>Exit 5 se 6 min<br>Exit 2 se 9 min<br><br><strong>Ochanomizu Station</strong><br>Bridge Exit se 13 min<br><br><strong>Yushima Station</strong><br>Exit 3 se 9 min",
+
+        parkingNote:
+          "Parking ki sahulat nahi hai.<br>Kareebi coin parking istemal karein.",
+
+        nMenu: "Menu",
+        nHome: "Home",
+        nPlan: "Plan",
+        nYoyaku: "Yoyaku",
+
+        topLang: "زبان",
+        bannerTitle: "Yukata Rental Shop",
+        topPage: "Home",
+        businessHours: "(9:00–18:00)<br>Season ke duran roz khula<br>Sirf June se September tak",
+        footerReserve: "Book Karein",
+
+        addressDetails:
+          "〒113-0033<br><u>3-23-16 Hongo, Bunkyo-ku, Tokyo</u><br>Tel.03-1234-5678<br>📞 123-4567-8910"
+      }
+
+    };
+
+
+    /* ================= CHANGE LANGUAGE ================= */
+
+    function selectLang(lang) {
+
+      document
+        .getElementById("lang-menu")
+        .classList.remove("show");
+
+      const t = translations[lang];
+
+      document.getElementById("lang-top-btn").innerHTML =
+        "🌐 " + t.topLang;
+
+      document.getElementById("float-btn").innerHTML =
+        t.floatBtn;
+
+      document.getElementById("t-about-head").innerText =
+        t.aboutHead;
+
+      document.getElementById("t-about-h1").innerText =
+        t.aboutH1;
+
+      document.getElementById("t-about-p1").innerText =
+        t.aboutP1;
+
+      document.getElementById("t-about-h2").innerText =
+        t.aboutH2;
+
+      document.getElementById("t-about-p2").innerText =
+        t.aboutP2;
+
+      document.getElementById("t-plan-head").innerText =
+        t.planHead;
+
+      document.getElementById("p1-t").innerText = t.p1t;
+      document.getElementById("p1-d").innerText = t.p1d;
+
+      document.getElementById("p2-t").innerText = t.p2t;
+      document.getElementById("p2-d").innerText = t.p2d;
+
+      document.getElementById("p3-t").innerText = t.p3t;
+      document.getElementById("p3-d").innerText = t.p3d;
+
+      document.getElementById("p4-t").innerText = t.p4t;
+      document.getElementById("p4-d").innerText = t.p4d;
+
+      document.getElementById("p5-t").innerText = t.p5t;
+      document.getElementById("p5-d").innerText = t.p5d;
+
+      document.getElementById("p6-t").innerText = t.p6t;
+      document.getElementById("p6-d").innerText = t.p6d;
+
+      document
+        .querySelectorAll(".p-btn")
+        .forEach(function(btn) {
+          btn.innerText = t.btnDetail;
+        });
+
+      document.getElementById("mid-res-btn").innerText =
+        t.btnReserveMid;
+
+      document.getElementById("t-cal-head").innerText =
+        t.calHead;
+
+      document.getElementById("t-cal-sub").innerText =
+        t.calSub;
+
+      document.getElementById("t-cal-month").innerText =
+        t.calMonth;
+
+      const weekdayDivs =
+        document.querySelectorAll("#weekdays div");
+
+      t.weekdays.forEach(function(day, index) {
+        if (weekdayDivs[index]) {
+          weekdayDivs[index].innerText = day;
+        }
+      });
+
+      document.getElementById("t-access-head").innerText =
+        t.accessHead;
+
+      document.getElementById("t-station-info").innerHTML =
+        t.stationInfo;
+
+      document.getElementById("t-parking-note").innerHTML =
+        t.parkingNote;
+
+      document.getElementById("t-address-details").innerHTML =
+        t.addressDetails;
+
+      document.getElementById("t-banner-title").innerText =
+        t.bannerTitle;
+
+      document.getElementById("t-top-page").innerText =
+        t.topPage;
+
+      document.getElementById("t-business-hours").innerHTML =
+        t.businessHours;
+
+      document.getElementById("t-footer-reserve").innerText =
+        t.footerReserve;
+
+      document.getElementById("n-menu").innerText =
+        t.nMenu;
+
+      document.getElementById("n-home").innerText =
+        t.nHome;
+
+      document.getElementById("n-plan").innerText =
+        t.nPlan;
+
+      document.getElementById("n-yoyaku").innerText =
+        t.nYoyaku;
+
+    }
+
+
+    /* ================= DEFAULT LANGUAGE ================= */
+
+    document.addEventListener("DOMContentLoaded", function() {
+      selectLang("ja");
+    });
+
+
+    /* ================= MENU BUTTON ================= */
+
+    document
+      .getElementById("menu-nav")
+      .addEventListener(
+        "click",
+        function(event) {
+
+          event.preventDefault();
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+
+        }
+      );
+
+
+    /* =========================================================
+       PLANS AUTO SCROLL
+
+       Sirf plans automatically horizontal move honge.
+
+       User:
+       - touch/swipe kar sakta hai
+       - mouse se drag kar sakta hai
+       - normal page vertical scroll bhi karega
+
+       User plans par manually scroll kare to
+       auto-scroll temporary pause hoga.
+       ========================================================= */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const slider =
+          document.querySelector(
+            ".plans-scroll-container"
+          );
+
+
+        if (!slider) return;
+
+
+        let direction = 1;
+
+        let paused = false;
+
+        let resumeTimer = null;
+
+        const speed = 0.25;
+
+
+        /* User interaction ke baad auto-scroll rokna */
+
+        function pauseAutoScroll() {
+
+          paused = true;
+
+
+          clearTimeout(resumeTimer);
+
+
+          resumeTimer = setTimeout(
+            function () {
+
+              paused = false;
+
+            },
+            1500
+          );
+
+        }
+
+
+        /* Auto horizontal scrolling */
+
+        function autoScrollPlans() {
+
+          const maxScroll =
+            slider.scrollWidth -
+            slider.clientWidth;
+
+
+          if (
+            maxScroll > 2 &&
+            !paused
+          ) {
+
+            slider.scrollLeft +=
+              speed * direction;
+
+
+            /* Right side → reverse */
+
+            if (
+              slider.scrollLeft >=
+              maxScroll - 1
+            ) {
+
+              slider.scrollLeft =
+                maxScroll;
+
+              direction = -1;
+
+            }
+
+
+            /* Left side → reverse */
+
+            if (
+              slider.scrollLeft <= 1
+            ) {
+
+              slider.scrollLeft = 0;
+
+              direction = 1;
+
+            }
+
+          }
+
+
+          requestAnimationFrame(
+            autoScrollPlans
+          );
+
+        }
+
+
+        /* Touch / mobile swipe */
+
+        slider.addEventListener(
+          "touchstart",
+          pauseAutoScroll,
+          {
+            passive: true
+          }
+        );
+
+
+        /* Mouse / pointer */
+
+        slider.addEventListener(
+          "pointerdown",
+          pauseAutoScroll,
+          {
+            passive: true
+          }
+        );
+
+        /* Start */
+
+        requestAnimationFrame(
+          autoScrollPlans
+        );
+
+      }
+    );
+
+  
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("site-menu-panel");
+    const menuBtn = document.getElementById("site-menu-btn");
+    if (menu && menuBtn && !menu.contains(e.target) && !menuBtn.contains(e.target)){
+        menu.classList.remove("show");
+    }
+});
+
+
+function toggleSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.toggle("show");
+}
+function closeSiteMenu(){
+    const menu = document.getElementById("site-menu-panel");
+    if (menu) menu.classList.remove("show");
+}
+
+</script>
+
+
+</div>
+
+
+</div>
+<!-- UNIVERSAL MENU PANEL -->
+<div class="site-menu-panel" id="site-menu-panel">
+    
+    <a href="first.html">ホーム</a>
+    <a href="plans.html">プラン</a>
+    <a href="yoyaku.html">予約</a>
+    <button type="button" onclick="toggleLangMenu(); closeSiteMenu();">言語</button>
+    <div class="menu-language-options">
+        <button type="button" onclick="selectLang('ja'); closeSiteMenu();">日本語</button>
+        <button type="button" onclick="selectLang('en'); closeSiteMenu();">英語</button>
+        <button type="button" onclick="selectLang('ur'); closeSiteMenu();">ウルドゥー</button>
+    </div>
+</div>
+</body>
+</html>

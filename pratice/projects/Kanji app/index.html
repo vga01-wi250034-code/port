@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanji Journey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+<div class="slides" id="slides">
+
+
+<section class="screen welcome">
+    <h1>漢字</h1>
+    <p>Kanji Journey</p>
+
+    <img src="images/Sunrise over Mount Fuji.png" class="sunrise">
+
+    <button class="main-btn" onclick="go(1)">Start →</button>
+</section>
+
+
+
+<section class="screen home">
+
+    <h2>Kanji Journey</h2>
+
+    <div class="grid">
+
+        <button class="card" onclick="go(2)">
+            <img src="images/map.png">
+            Map
+        </button>
+
+        <button class="card" onclick="go(3)">
+            <img src="images/book icon.png">
+            Study
+        </button>
+
+        <button class="card" onclick="openPractice()">
+            <img src="images/pencil icon.png">
+            Practice
+        </button>
+
+        <button class="card" onclick="go(8)">
+            <img src="images/chart icon.png">
+            Progress
+        </button>
+
+    </div>
+
+    <nav>
+        <button onclick="go(1)">
+            <img src="images/home.png">
+            <small>Home</small>
+        </button>
+
+        <button onclick="go(2)">
+            <img src="images/map.png">
+            <small>Map</small>
+        </button>
+
+        <button onclick="go(3)">
+            <img src="images/book icon.png">
+            <small>Study</small>
+        </button>
+
+        <button onclick="openPractice()">
+            <img src="images/pencil icon.png">
+            <small>Practice</small>
+        </button>
+
+        <button onclick="go(8)">
+            <img src="images/chart icon.png">
+            <small>Progress</small>
+        </button>
+    </nav>
+
+</section>
+
+
+
+<section class="screen map-screen">
+
+    <button class="back" onclick="go(1)">←</button>
+
+    <div class="map-container">
+
+        <img src="images/map.png" class="map-image">
+
+        <!-- Invisible clickable areas -->
+
+        <button class="map-level level-1"
+            onclick="openLevel(0, true)">
+        </button>
+
+        <button class="map-level level-2"
+            onclick="openLevel(1, true)">
+        </button>
+
+        <button class="map-level level-3"
+            onclick="openLevel(2, true)">
+        </button>
+
+        <button class="map-level level-4"
+            onclick="openLevel(3, true)">
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<section class="screen study">
+
+    <button class="back" onclick="go(1)">←</button>
+
+    <h2>Study</h2>
+    <p>Choose a Level</p>
+
+    <div id="study-levels" class="level-list"></div>
+
+</section>
+
+
+
+<section class="screen level-screen">
+
+    <button class="back" onclick="backFromLevel()">←</button>
+
+    <img
+        src="images/Sunrise over Mount Fuji.png"
+        class="level-sunrise"
+    >
+
+    <button class="main-btn" onclick="showKanjiList()">
+        Start
+    </button>
+
+</section>
+
+
+
+<section class="screen kanji-list-screen">
+
+    <button class="back" onclick="go(4)">←</button>
+
+    <h2 id="kanji-title">Level 1</h2>
+    <p>Choose a Kanji</p>
+
+    <div id="kanji-list" class="kanji-list"></div>
+
+</section>
+
+
+
+<section class="screen kanji-detail-screen">
+
+    <button class="back" onclick="go(5)">←</button>
+
+    <div class="learn-header">
+        <span id="learn-level"></span>
+        <span id="kanji-count"></span>
+    </div>
+
+    <div class="kanji-box" id="kanji"></div>
+
+    <p class="meaning" id="meaning"></p>
+
+    <div class="rows">
+
+        <div class="read-row">
+            <div class="badge blue">
+                <b>音読み</b>
+                <small>On'yomi</small>
+            </div>
+
+            <div id="on-reading" class="reading"></div>
+        </div>
+
+        <div class="read-row">
+            <div class="badge green">
+                <b>訓読み</b>
+                <small>Kun'yomi</small>
+            </div>
+
+            <div id="kun-reading" class="reading"></div>
+        </div>
+
+        <div class="example-row">
+
+            <div class="badge pink">
+                <b>例</b>
+            </div>
+
+            <div>
+                <div id="example"></div>
+                <small id="english"></small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="main-btn bottom-btn" onclick="nextKanji()">
+        Next →
+    </button>
+
+</section>
+
+
+<section class="screen practice">
+
+    <button class="back" onclick="go(1)">←</button>
+
+    <h2>Practice</h2>
+
+    <div class="practice-card">
+
+        <div class="practice-info">
+            <span>QUESTION</span>
+            <span id="question-count">1 / 3</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="question-progress"></div>
+        </div>
+
+        <p>What is the meaning?</p>
+
+        <div class="practice-kanji" id="practice-kanji"></div>
+
+        <div id="answers" class="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button id="next-question"
+            onclick="nextQuestion()"
+            disabled>
+            Next →
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<section class="screen progress">
+
+    <button class="back" onclick="go(1)">←</button>
+
+    <h2>Progress</h2>
+
+    <div class="progress-card">
+
+        <h3>Practice Progress</h3>
+
+        <p id="percentage">0%</p>
+
+        <div class="bar">
+            <div id="fill"></div>
+        </div>
+
+    </div>
+
+    <div class="progress-list">
+
+        <p>Level 1 <span id="status">○</span></p>
+        <p>Level 2 🔒</p>
+        <p>Level 3 🔒</p>
+        <p>Level 4 🔒</p>
+
+    </div>
+
+    <nav>
+
+        <button onclick="go(1)">
+            <img src="images/home.png">
+            <small>Home</small>
+        </button>
+
+        <button onclick="go(2)">
+            <img src="images/map.png">
+            <small>Map</small>
+        </button>
+
+        <button onclick="go(3)">
+            <img src="images/book icon.png">
+            <small>Study</small>
+        </button>
+
+        <button onclick="openPractice()">
+            <img src="images/pencil icon.png">
+            <small>Practice</small>
+        </button>
+
+        <button onclick="go(8)">
+            <img src="images/chart icon.png">
+            <small>Progress</small>
+        </button>
+
+    </nav>
+
+</section>
+
+</div>
+</div>
+
+
+<script>
+
+const levels = [
+
+    [
+        {
+            kanji:"日",
+            meaning:"Sun / Day",
+            on:"ニチ・ジツ",
+            kun:"ひ・か",
+            example:"日曜日（にちようび）",
+            english:"Sunday"
+        },
+
+        {
+            kanji:"月",
+            meaning:"Moon / Month",
+            on:"ゲツ・ガツ",
+            kun:"つき",
+            example:"月曜日（げつようび）",
+            english:"Monday"
+        }
+    ],
+
+    [
+        {
+            kanji:"火",
+            meaning:"Fire",
+            on:"カ",
+            kun:"ひ",
+            example:"火曜日（かようび）",
+            english:"Tuesday"
+        },
+
+        {
+            kanji:"水",
+            meaning:"Water",
+            on:"スイ",
+            kun:"みず",
+            example:"水曜日（すいようび）",
+            english:"Wednesday"
+        }
+    ],
+
+    [
+        {
+            kanji:"木",
+            meaning:"Tree",
+            on:"モク・ボク",
+            kun:"き",
+            example:"木曜日（もくようび）",
+            english:"Thursday"
+        },
+
+        {
+            kanji:"金",
+            meaning:"Gold / Money",
+            on:"キン",
+            kun:"かね",
+            example:"金曜日（きんようび）",
+            english:"Friday"
+        }
+    ],
+
+    [
+        {
+            kanji:"山",
+            meaning:"Mountain",
+            on:"サン",
+            kun:"やま",
+            example:"富士山（ふじさん）",
+            english:"Mount Fuji"
+        },
+
+        {
+            kanji:"人",
+            meaning:"Person",
+            on:"ジン・ニン",
+            kun:"ひと",
+            example:"日本人（にほんじん）",
+            english:"Japanese person"
+        },
+
+        {
+            kanji:"生",
+            meaning:"Life",
+            on:"セイ・ショウ",
+            kun:"いきる・うまれる",
+            example:"先生（せんせい）",
+            english:"Teacher"
+        }
+    ]
+
+];
+
+
+let currentLevel = 0;
+let currentKanji = 0;
+
+let levelFromMap = false;
+
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+
+function go(number) {
+
+    document.getElementById("slides").style.transform =
+        "translateX(-" + (number * 100 / 9) + "%)";
+
+}
+
+
+
+
+function buildLevels() {
+
+    let html = "";
+
+    levels.forEach((level, index) => {
+
+        html += `
+            <button class="level-item"
+                onclick="openLevel(${index}, false)">
+
+                <span>Level ${index + 1}</span>
+
+                <small>${level.length} Kanji</small>
+
+                <b>›</b>
+
+            </button>
+        `;
+
+    });
+
+    document.getElementById("study-levels").innerHTML = html;
+
+}
+
+
+
+
+function openLevel(number, fromMap = false) {
+
+    currentLevel = number;
+
+    levelFromMap = fromMap;
+
+    go(4);
+
+}
+
+
+/* LEVEL BACK BUTTON */
+
+function backFromLevel() {
+
+    if (levelFromMap) {
+
+        go(2);
+
+    } else {
+
+        go(3);
+
+    }
+
+}
+
+
+
+
+function showKanjiList() {
+
+    let list = document.getElementById("kanji-list");
+
+    list.innerHTML = "";
+
+    document.getElementById("kanji-title").textContent =
+        "Level " + (currentLevel + 1);
+
+
+    levels[currentLevel].forEach((kanji, index) => {
+
+        list.innerHTML += `
+
+            <button class="kanji-item"
+                onclick="openKanji(${index})">
+
+                <span class="list-kanji">
+                    ${kanji.kanji}
+                </span>
+
+                <span class="list-info">
+
+                    <b>${kanji.meaning}</b>
+
+                    <small>
+                        ${kanji.on} · ${kanji.kun}
+                    </small>
+
+                </span>
+
+                <span class="arrow">›</span>
+
+            </button>
+
+        `;
+
+    });
+
+    go(5);
+
+}
+
+
+
+function openKanji(number) {
+
+    currentKanji = number;
+
+    let k = levels[currentLevel][number];
+
+
+    document.getElementById("learn-level").textContent =
+        "Level " + (currentLevel + 1);
+
+
+    document.getElementById("kanji-count").textContent =
+        (number + 1) + " / " + levels[currentLevel].length;
+
+
+    document.getElementById("kanji").textContent = k.kanji;
+
+    document.getElementById("meaning").textContent = k.meaning;
+
+    document.getElementById("on-reading").textContent = k.on;
+
+    document.getElementById("kun-reading").textContent = k.kun;
+
+    document.getElementById("example").textContent = k.example;
+
+    document.getElementById("english").textContent = k.english;
+
+
+    go(6);
+
+}
+
+
+
+
+function nextKanji() {
+
+    if (currentKanji < levels[currentLevel].length - 1) {
+
+        openKanji(currentKanji + 1);
+
+    } else {
+
+        go(5);
+
+    }
+
+}
+
+
+function openPractice() {
+
+    let allKanji = levels.flat();
+
+
+    questions = allKanji
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(k => {
+
+            let wrong = allKanji
+                .filter(x => x.meaning !== k.meaning)
+                .map(x => x.meaning)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+
+
+            return {
+
+                kanji: k.kanji,
+
+                answer: k.meaning,
+
+                options: [...wrong, k.meaning]
+                    .sort(() => Math.random() - 0.5)
+
+            };
+
+        });
+
+
+    questionIndex = 0;
+
+    score = 0;
+
+    showQuestion();
+
+    go(7);
+
+}
+
+
+
+function showQuestion() {
+
+    answered = false;
+
+    let q = questions[questionIndex];
+
+
+    document.getElementById("practice-kanji").textContent =
+        q.kanji;
+
+
+    document.getElementById("question-count").textContent =
+        (questionIndex + 1) + " / 3";
+
+
+    document.getElementById("question-progress").style.width =
+        ((questionIndex + 1) / 3 * 100) + "%";
+
+
+    document.getElementById("feedback").textContent = "";
+
+
+    let next = document.getElementById("next-question");
+
+    next.disabled = true;
+
+    next.textContent =
+        questionIndex === 2 ? "Finish →" : "Next →";
+
+
+    let box = document.getElementById("answers");
+
+    box.innerHTML = "";
+
+
+    q.options.forEach((answer, index) => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.innerHTML = `
+            <span class="letter">
+                ${String.fromCharCode(65 + index)}
+            </span>
+            ${answer}
+        `;
+
+
+        button.onclick = () => chooseAnswer(button, answer);
+
+        box.appendChild(button);
+
+    });
+
+}
+
+
+/* ANSWER */
+
+function chooseAnswer(button, answer) {
+
+    if (answered) return;
+
+    answered = true;
+
+
+    document.querySelectorAll(".answer").forEach(b => {
+
+        b.disabled = true;
+
+    });
+
+
+    if (answer === questions[questionIndex].answer) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "Correct!";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "Correct answer: " + questions[questionIndex].answer;
+
+    }
+
+
+    document.getElementById("next-question").disabled = false;
+
+}
+
+
+
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+
+    if (questionIndex < 2) {
+
+        questionIndex++;
+
+        showQuestion();
+
+    } else {
+
+        let percent = Math.round(score / 3 * 100);
+
+
+        localStorage.setItem("progress", percent);
+
+
+        document.getElementById("percentage").textContent =
+            percent + "%";
+
+
+        document.getElementById("fill").style.width =
+            percent + "%";
+
+
+        document.getElementById("status").textContent =
+            percent === 100 ? "✓" : "○";
+
+
+        go(8);
+
+    }
+
+}
+
+
+
+
+buildLevels();
+
+
+let saved = localStorage.getItem("progress");
+
+
+if (saved) {
+
+    document.getElementById("percentage").textContent =
+        saved + "%";
+
+    document.getElementById("fill").style.width =
+        saved + "%";
+
+}
+
+
+go(0);
+
+</script>
+
+</body>
+</html>
